@@ -1,6 +1,6 @@
 #!/bin/sh
 # Dashboard accessibility gate: Preflight's a11y checker (vendored in
-# tools/a11y/check.mjs from Preflight 0.13.0, pinned by tests/A11yCheckerPinTest.php),
+# tools/a11y/check.mjs from Preflight 0.13.1, pinned by tests/A11yCheckerPinTest.php),
 # run in Docker so no host browser is needed. Renders the public, internal
 # and empty-state dashboard pages with PHPUnit, from Laravel and from the
 # raw-PHP entry point (six pages), server-renders the Vue page component and
@@ -40,9 +40,9 @@ fi
 
 COMPOSER_IMAGE="composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0"
 # The a11y component's image default, digest included (templates/a11y/template.yml
-# of Preflight 0.13.0). Its tag sets the playwright npm version, so the package
+# of Preflight 0.13.1). Its tag sets the playwright npm version, so the package
 # and the image's browsers always match.
-IMAGE="mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb546099e11f52d62e505537914870e01a67e0e6b00ae41da4775324e73dbe"
+IMAGE="mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579"
 PW=$(printf '%s\n' "$IMAGE" | sed -n 's/^.*playwright:v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*$/\1/p')
 OUT_DIR="build/dashboard-a11y"
 # The pages link the bundled WayneUI stylesheet, so the render always styles them.
@@ -98,7 +98,7 @@ docker run --rm \
 mkdir -p tools/a11y/node_modules
 
 # The dashboard-a11y CI job's inputs, as JSON for the checker.
-CONFIG='{"siteDir": "build/dashboard-a11y", "pages": ["index.html", "apps.html", "empty.html", "raw.html", "raw-apps.html", "raw-empty.html", "vue.html", "vue-apps.html", "vue-empty.html"], "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"], "colorSchemes": ["light", "dark"], "widths": [320, 1280], "axeCoreVersion": "4.14.0"}'
+CONFIG='{"siteDir": "build/dashboard-a11y", "pages": ["index.html", "apps.html", "empty.html", "raw.html", "raw-apps.html", "raw-empty.html", "vue.html", "vue-apps.html", "vue-empty.html"], "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"], "colorSchemes": ["light", "dark"], "widths": [320, 1280], "axeCoreVersion": "4.14.1"}'
 
 # The checker reads its inputs from a JSON file next to its reports.
 printf '%s\n' "$CONFIG" > "$OUT_DIR/config.json"
