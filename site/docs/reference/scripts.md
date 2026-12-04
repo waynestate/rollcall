@@ -31,7 +31,7 @@ Every developer tool works on Windows, macOS and Linux. Where PHP fits, there is
 | `scripts/a11y.ps1` | `scripts/a11y.sh` | The front page accessibility gate: Preflight's a11y checker (vendored in `tools/a11y/check.mjs`, pinned by `tests/A11yCheckerPinTest.php`) in Docker, the same image and inputs as the `a11y-site` CI job |
 | `scripts/dashboard-a11y.ps1` | `scripts/dashboard-a11y.sh` | The dashboard accessibility gate: renders the public, internal and empty-state dashboard pages with PHPUnit, from Laravel and from the raw-PHP entry point (styled with the bundled WayneUI stylesheet), server-renders the Vue page and fails unless it matches the Laravel page (`tools/vue-dashboard/parity.mjs`), then runs the same axe-core check on all nine, in Docker |
 
-To run the app locally, use Parity: `parity init --from-squire` once (it writes `deploy/parity.json`, already committed here), then `parity up`, `parity test`, `parity down`. Parity: [https://git.wayne.edu/enterprise-apps/parity](https://git.wayne.edu/enterprise-apps/parity).
+To run the app locally, use Parity: `deploy/parity.json` is committed here, so in `deploy/` run `parity check` (what to fix on this computer), then `parity up`, `parity test`, `parity down`. Parity: [https://git.wayne.edu/enterprise-apps/parity](https://git.wayne.edu/enterprise-apps/parity).
 
 `scripts/readme-art` is a Node tool (`npm run build`), the same on every OS.
 
