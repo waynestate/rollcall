@@ -15,6 +15,7 @@ All notable changes to Rollcall. The format follows Keep a Changelog; versions f
 
 ### Changed
 
+- Changed: the collector image runs on php:8.6.0-cli-trixie (ZTS), pinned by multi-arch list digest.
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy) and adds the nodev-smoke component; its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 - Docs: the scripts reference drops `parity init --from-squire` (the Squire kit left in 0.12.0 and `deploy/parity.json` is committed).
