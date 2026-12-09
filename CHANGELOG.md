@@ -15,6 +15,7 @@ All notable changes to Rollcall. The format follows Keep a Changelog; versions f
 
 ### Changed
 
+- Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 - Docs: the scripts reference drops `parity init --from-squire` (the Squire kit left in 0.12.0 and `deploy/parity.json` is committed).
 - Changed: CI and the local a11y scripts pin Preflight 0.13.1: the component tags move from 0.13.0, the a11y image moves to v1.65.1-noble (digest-pinned, in the four local a11y scripts and the dashboard-vue job), the checker packages move to playwright 1.65.1 and @axe-core/playwright 4.14.1, and the scripts' axeCoreVersion input moves to 4.14.1. The vendored checker copy is byte-identical to 0.13.0's, and axe-core stays 4.14.1.
 - Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in both a11y checker copies). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, the site and dashboard a11y checks, the dashboard render and Vue build) runs nightly, on tags and on manual runs. The robot schedules run the fast tier. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
