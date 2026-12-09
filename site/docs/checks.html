@@ -49,7 +49,7 @@ quick-start printout still match CREED's policy, PHPStan and <code>composer audi
 </code></pre>
 <p>(On Windows PowerShell <code>${PWD}</code> works as written; in Git Bash use <code>$(pwd -W)</code> and set <code>MSYS_NO_PATHCONV=1</code>.)</p>
 <p>The GitLab pipeline (<code>.gitlab-ci.yml</code>) and the GitHub workflow (<code>.github/workflows/ci.yml</code>) both wrap <code>composer ci</code>,
-on PHP 8.3, 8.4 and 8.5. git.wayne.edu now has an instance runner, and the stack's CI runs on it. Every product in
+on PHP 8.3, 8.4, 8.5 and 8.6. git.wayne.edu now has an instance runner, and the stack's CI runs on it. Every product in
 the stack still strongly recommends a git.wayne.edu instance runner, so that capacity stays there.</p>
 <p>The front page has its own accessibility gate (axe-core in Playwright, run in Docker): <code>scripts/a11y.sh</code> on Linux
 and macOS, <code>scripts/a11y.ps1</code> on Windows; <a rel="noopener" href="https://github.com/waynestate/rollcall/blob/main/MAINTAINING.md">MAINTAINING.md</a> says when to run it.</p>
