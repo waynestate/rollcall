@@ -15,6 +15,7 @@ All notable changes to Rollcall. The format follows Keep a Changelog; versions f
 
 ### Changed
 
+- Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy) and adds the nodev-smoke component; its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 - Docs: the scripts reference drops `parity init --from-squire` (the Squire kit left in 0.12.0 and `deploy/parity.json` is committed).
 - Changed: CI and the local a11y scripts pin Preflight 0.13.1: the component tags move from 0.13.0, the a11y image moves to v1.65.1-noble (digest-pinned, in the four local a11y scripts and the dashboard-vue job), the checker packages move to playwright 1.65.1 and @axe-core/playwright 4.14.1, and the scripts' axeCoreVersion input moves to 4.14.1. The vendored checker copy is byte-identical to 0.13.0's, and axe-core stays 4.14.1.
