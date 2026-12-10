@@ -15,6 +15,7 @@ All notable changes to Rollcall. The format follows Keep a Changelog; versions f
 
 ### Changed
 
+- PEREGRINE joins the cast lists (in development, no release or site yet).
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
 - Changed: the collector image runs on php:8.6.0-cli-trixie (ZTS), pinned by multi-arch list digest.
