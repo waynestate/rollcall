@@ -119,7 +119,7 @@ Key to the marks
 | laravel | 11 | eol_grace_expired | 2026-03-12 |
 | laravel | 12 | security | 2027-02-24 |
 | laravel | 13 | active | 2028-03-17 |
-| cakephp | 4 | eol | 2026-09-09 |
+| cakephp | 4 | eol_grace_expired | 2026-09-09 |
 | cakephp | 5 | active | n/a |
 | slim | 4 | active | n/a |
 | node | 20 | eol_grace_expired | 2026-04-30 |
@@ -206,14 +206,14 @@ Apps present: 4 (scan notes: 0)
 
 PHP image
 VERSION  APPS  STATE          SECURITY UNTIL  DAYS TO EOL
-8.1      1     eol            2025-12-31      -341
-8.3      1     security_only  2027-12-31      389
-8.4      1     active         2028-12-31      755
+8.1      1     eol            2025-12-31      -344
+8.3      1     security_only  2027-12-31      386
+8.4      1     active         2028-12-31      752
 unknown  1     unknown        -               -
 
 EOL burn-down (state on each scan day)
 DATE        APPS  EOL  SUPPORTED  UNKNOWN
-2026-12-07  4     1    2          1
+2026-12-10  4     1    2          1
 ```
 
 **exit 0**, however the fleet looks. There is no exit 1: Rollcall takes attendance, it does not hand out detention.
@@ -373,5 +373,6 @@ These are the parts of the Wayne State application stack, and what each one has 
 11. [Booster](https://booster.apps.wayne.edu/)moves the back row forward
 12. [Squire](https://squire.apps.wayne.edu/)carries the release to Citadel
 13. [Parity](https://parity.apps.wayne.edu/)Citadel on your computer, so the dress rehearsal counts
-14. [Drawbridge](https://drawbridge.apps.wayne.edu/)the sign-in gateway for Citadel
-15. [ADVISOR](https://advisor.apps.wayne.edu/)the MCP server your agent asks about the stack
+14. PEREGRINEMarkdown to accessible PDF; in development, no release yet
+15. [Drawbridge](https://drawbridge.apps.wayne.edu/)the sign-in gateway for Citadel
+16. [ADVISOR](https://advisor.apps.wayne.edu/)the MCP server your agent asks about the stack
