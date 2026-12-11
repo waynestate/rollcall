@@ -42,7 +42,7 @@ The parts of the Wayne State application stack, and their jobs. WELD is the Lara
 | Sourdough | Starters for every app shape |
 | Squire | The Citadel deploy kit; the layer that serves this repo's front page is one |
 | Parity | Citadel on your computer: its PHP image, its proxy and MySQL 5.6, so an app that works here works on Citadel (0.1.0; site: [parity.apps.wayne.edu](https://parity.apps.wayne.edu/)) |
-| PEREGRINE | Markdown to accessible PDF (in development, no release yet) |
+| PEREGRINE | Plain Markdown in, branded, accessible PDF out (0.1.0; site: [peregrine.apps.wayne.edu](https://peregrine.apps.wayne.edu/)) |
 | Preflight | CI templates |
 | Pinstripe | The coding standard this repo includes for its Pint and PHPStan settings |
 | Booster | The upgrade tool; Rollcall reads its hop record (`booster-hop.json`) to see who is catching up |
@@ -62,7 +62,7 @@ The parts of the Wayne State application stack, and their jobs. WELD is the Lara
   <a href="https://github.com/waynestate/sourdough" title="Sourdough"><img src="readme/cast/sourdough.png" width="40" alt="Sourdough"></a>
   <a href="https://github.com/waynestate/squire" title="Squire"><img src="readme/cast/squire.png" width="40" alt="Squire"></a>
   <a href="https://git.wayne.edu/enterprise-apps/parity" title="Parity"><img src="readme/cast/parity.png" width="40" alt="Parity"></a>
-  <img src="readme/cast/peregrine.png" width="40" alt="PEREGRINE" title="PEREGRINE">
+  <a href="https://git.wayne.edu/enterprise-apps/peregrine" title="PEREGRINE"><img src="readme/cast/peregrine.png" width="40" alt="PEREGRINE"></a>
   <a href="https://github.com/waynestate/preflight" title="Preflight"><img src="readme/cast/preflight.png" width="40" alt="Preflight"></a>
   <a href="https://github.com/waynestate/pinstripe" title="Pinstripe"><img src="readme/cast/pinstripe.png" width="40" alt="Pinstripe"></a>
   <a href="https://github.com/waynestate/booster" title="Booster"><img src="readme/cast/booster.png" width="40" alt="Booster"></a>
