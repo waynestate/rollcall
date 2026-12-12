@@ -18,7 +18,7 @@ Rollcall is the stack's fleet scanner. For each app it records the PHP image, th
 
 `$ composer require waynestate/rollcall`
 
-Promoted to **1.2.0**, on Packagist. Inside 1.x the report, the snapshot and the image list never lose or retype a field: [the contract](https://rollcall.apps.wayne.edu/docs/reference/contract.html) says so.
+Promoted to **1.3.0**, on Packagist. Inside 1.x the report, the snapshot and the image list never lose or retype a field: [the contract](https://rollcall.apps.wayne.edu/docs/reference/contract.html) says so.
 
 **Works alongside [WELD](https://weld.apps.wayne.edu/).** Rollcall doesn't go inside your app. You run it on its own to see what every app in the fleet is running, WELD apps included.
 
@@ -206,14 +206,14 @@ Apps present: 4 (scan notes: 0)
 
 PHP image
 VERSION  APPS  STATE          SECURITY UNTIL  DAYS TO EOL
-8.1      1     eol            2025-12-31      -344
-8.3      1     security_only  2027-12-31      386
-8.4      1     active         2028-12-31      752
+8.1      1     eol            2025-12-31      -346
+8.3      1     security_only  2027-12-31      384
+8.4      1     active         2028-12-31      750
 unknown  1     unknown        -               -
 
 EOL burn-down (state on each scan day)
 DATE        APPS  EOL  SUPPORTED  UNKNOWN
-2026-12-10  4     1    2          1
+2026-12-12  4     1    2          1
 ```
 
 **exit 0**, however the fleet looks. There is no exit 1: Rollcall takes attendance, it does not hand out detention.

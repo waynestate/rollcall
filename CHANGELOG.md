@@ -4,24 +4,19 @@ All notable changes to Rollcall. The format follows Keep a Changelog; versions f
 
 ## [Unreleased]
 
-### Changed
-
-- Scripts: `scripts/a11y.ps1` now works on a fresh clone: it creates `tools/a11y/node_modules` before the read-only mount, so Docker can place the named volume.
-- Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. It replaces the hand-written table, so a new part is one edit in ADVISOR, not one per README. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
-- Setting and the shared WSU values section now come from Playbook's `bin/setting-sync.php` (copied, self-contained): the resolver gains `Setting::env()` and an `ENVIRONMENT_ONLY` list holding `ROLLCALL_GITLAB_TOKEN`, `ROLLCALL_METRICS_TOKEN` and `ROLLCALL_DIGEST_MAIL_DSN`, so tokens and the mailer DSN never come from Playbook. `Setting::get()` callers are unchanged, and the new `composer setting:check` (in `ci`) fails when `src/Support/Setting.php`, the marked section of `docs/guides/wsu-values.md`, or `setting-sync.json` drifts from the tool.
-- Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
+## [1.3.0] - 2026-12-12
 
 ### Added
 
 - Site: the front page has a door to the fleet dashboard (D-050). Above today's sample sheet, a "Teacher's copy" ribbon links "Fleet dashboard" to `https://rollcall.apps.wayne.edu/dashboard`, with the line "For C&IT staff. Sign in with your Wayne State account." It shows words only, never counts. `stack-env.js` points it at the pre-production host on appstest; `rollcall.js` points it at `/dashboard` when the dashboard app serves the page on a laptop, and turns it into plain text when the page is opened from the `site/` folder, where no app is behind it. It rises in after the sheet when motion is allowed and is simply there under reduced motion.
 - The CLI tells you on stderr when a newer release is on Packagist, with the update command for how your copy was installed (`git pull` for a source checkout, `composer update waynestate/rollcall` for a project dependency, `composer global update waynestate/rollcall` otherwise). It checks at most once a day, caches the answer in the user cache dir, never touches stdout, never changes an exit code, and stays silent in CI, under `--quiet`, in a Docker image and for a dev version. A major bump adds a link to the changelog. `WAYNE_NO_UPDATE_CHECK=1` turns it off.
 
-### Security
-
-- symfony/routing 7.4.24, symfony/http-client, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-45065, CVE-2026-123339, CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755, CVE-2026-133750, CVE-2026-133757, CVE-2026-133758, CVE-2026-134792); the nightly composer audit was red. Lock only; no code change.
-
 ### Changed
 
+- Scripts: `scripts/a11y.ps1` now works on a fresh clone: it creates `tools/a11y/node_modules` before the read-only mount, so Docker can place the named volume.
+- Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. It replaces the hand-written table, so a new part is one edit in ADVISOR, not one per README. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
+- Setting and the shared WSU values section now come from Playbook's `bin/setting-sync.php` (copied, self-contained): the resolver gains `Setting::env()` and an `ENVIRONMENT_ONLY` list holding `ROLLCALL_GITLAB_TOKEN`, `ROLLCALL_METRICS_TOKEN` and `ROLLCALL_DIGEST_MAIL_DSN`, so tokens and the mailer DSN never come from Playbook. `Setting::get()` callers are unchanged, and the new `composer setting:check` (in `ci`) fails when `src/Support/Setting.php`, the marked section of `docs/guides/wsu-values.md`, or `setting-sync.json` drifts from the tool.
+- Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
 - Changed: PEREGRINE is out (0.1.0), so it joins the cast as a full member: its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), the front page's class list links its name to peregrine.apps.wayne.edu, and the parts tables in the README and docs give its release and site.
 - Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
@@ -35,7 +30,6 @@ All notable changes to Rollcall. The format follows Keep a Changelog; versions f
 - Changed: CI and the local a11y scripts pin Preflight 0.13.1: the component tags move from 0.13.0, the a11y image moves to v1.65.1-noble (digest-pinned, in the four local a11y scripts and the dashboard-vue job), the checker packages move to playwright 1.65.1 and @axe-core/playwright 4.14.1, and the scripts' axeCoreVersion input moves to 4.14.1. The vendored checker copy is byte-identical to 0.13.0's, and axe-core stays 4.14.1.
 - Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in both a11y checker copies). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, the site and dashboard a11y checks, the dashboard render and Vue build) runs nightly, on tags and on manual runs. The robot schedules run the fast tier. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
 - Changed: the bundled CREED copy carries CREED 0.1.14's policy (`src/Creed/policy.json`, stamped `0.1.14` in `src/Creed/manifest.json`), so the front page versions table and the PHP lines the ADVISOR module reports (8.4, 8.5, 8.6) match CREED's current release.
-- Fixed: `composer site:versions` no longer stops with "No versions-table markers in site/index.md". The agent-ready kit strips the markers from the Markdown twin, so the tool now finds the bare table there by its caption and header and rewrites those lines. This is what turned the weekly creed-copy-refresh job red.
 - Changed: CI pins Preflight 0.12.0 (components and the a11y checker copy). The php-test component now also runs an advisory PHP 8.6 job that may fail and never gates the pipeline.
 - Changed: the dev dependency ADVISOR is `^0.4` (was `^0.3`, which does not allow 0.4.0); 0.4.0 adds the `advisor install --runner` option and changes nothing this repo uses.
 - Changed: `deploy/` requires PROCTOR `^0.16` (was `^0.15`, which does not allow 0.16), whose `ci-pipelines` check no longer asks for a GitHub workflow (D-069).
@@ -46,6 +40,14 @@ All notable changes to Rollcall. The format follows Keep a Changelog; versions f
 - Docs: the README says Rollcall 1.2.0 is on Packagist (it said 1.1.1). Content only.
 - Docs: the install guide says 1.2.0 is the current release (it said 1.1.1). Content only.
 - Docs: SECURITY.md says how to report a vulnerability privately.
+
+### Fixed
+
+- Fixed: `composer site:versions` no longer stops with "No versions-table markers in site/index.md". The agent-ready kit strips the markers from the Markdown twin, so the tool now finds the bare table there by its caption and header and rewrites those lines. This is what turned the weekly creed-copy-refresh job red.
+
+### Security
+
+- symfony/routing 7.4.24, symfony/http-client, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-45065, CVE-2026-123339, CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755, CVE-2026-133750, CVE-2026-133757, CVE-2026-133758, CVE-2026-134792); the nightly composer audit was red. Lock only; no code change.
 
 ### Removed
 
