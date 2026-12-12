@@ -44,6 +44,8 @@ A11Y_REPORT_DIR=/report node tools/a11y/check.mjs /report/config.json'
 # Strip it; sh wants LF.
 $inner = $inner.Replace("`r", "")
 
+# Docker cannot create the volume's mount point inside the read-only mount, so a fresh clone needs the folder first.
+New-Item -ItemType Directory -Force -Path 'tools/a11y/node_modules' | Out-Null
 docker run --rm `
     -v "${PWD}:/work:ro" `
     -v "${PWD}/build/a11y:/report" `
