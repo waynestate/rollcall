@@ -8,10 +8,10 @@
 <meta name="description" content="Rollcall is read-only toward every source, needs one read_api token and says exactly why, keeps that token out of git and output, and treats scanned files as data.">
 <meta name="docs-version" content="1.2.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<link rel="stylesheet" href="../docs/theme/rollcall.css">
+<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="security.md">
-<script src="../assets/docs.js" defer></script>
+<script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -72,52 +72,52 @@ through the REST API.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>GET /api/v4/groups/:id/projects?include_subgroups=true&amp;simple=true&amp;archived=false&amp;per_page=100</code></td>
-<td><code>ROLLCALL_GITLAB_GROUPS</code> is set and <code>ROLLCALL_GITLAB_PROJECTS</code> is not</td>
-<td>Lists the projects to scan, following <code>Link</code> pagination to the same host</td>
-<td><code>read_api</code></td>
+<td data-label="Call"><code>GET /api/v4/groups/:id/projects?include_subgroups=true&amp;simple=true&amp;archived=false&amp;per_page=100</code></td>
+<td data-label="When"><code>ROLLCALL_<wbr>GITLAB_<wbr>GROUPS</code> is set and <code>ROLLCALL_<wbr>GITLAB_<wbr>PROJECTS</code> is not</td>
+<td data-label="Why">Lists the projects to scan, following <code>Link</code> pagination to the same host</td>
+<td data-label="Covered by"><code>read_api</code></td>
 </tr>
 <tr>
-<td><code>GET /api/v4/projects/:id?simple=true</code></td>
-<td><code>ROLLCALL_GITLAB_PROJECTS</code> is set (no group is listed)</td>
-<td>Reads each named project's id and default branch</td>
-<td><code>read_api</code></td>
+<td data-label="Call"><code>GET /api/v4/projects/:id?simple=true</code></td>
+<td data-label="When"><code>ROLLCALL_<wbr>GITLAB_<wbr>PROJECTS</code> is set (no group is listed)</td>
+<td data-label="Why">Reads each named project's id and default branch</td>
+<td data-label="Covered by"><code>read_api</code></td>
 </tr>
 <tr>
-<td><code>HEAD /api/v4/projects/:id/repository/files/:file_path?ref=</code></td>
-<td>Every scan, for <code>composer.json</code>, <code>composer.lock</code> and <code>booster-hop.json</code></td>
-<td>Reads the blob id, so an unchanged Composer file is not fetched again (a 404 means the app has no such file)</td>
-<td><code>read_api</code></td>
+<td data-label="Call"><code>HEAD /api/v4/projects/:id/repository/files/:file_path?ref=</code></td>
+<td data-label="When">Every scan, for <code>composer.json</code>, <code>composer.lock</code> and <code>booster-hop.<wbr>json</code></td>
+<td data-label="Why">Reads the blob id, so an unchanged Composer file is not fetched again (a 404 means the app has no such file)</td>
+<td data-label="Covered by"><code>read_api</code></td>
 </tr>
 <tr>
-<td><code>GET /api/v4/projects/:id/repository/files/:file_path/raw?ref=</code></td>
-<td>When a file is new or changed</td>
-<td>Reads the file's bytes, without cloning</td>
-<td><code>read_api</code></td>
+<td data-label="Call"><code>GET /api/v4/projects/:id/repository/files/:file_path/raw?ref=</code></td>
+<td data-label="When">When a file is new or changed</td>
+<td data-label="Why">Reads the file's bytes, without cloning</td>
+<td data-label="Covered by"><code>read_api</code></td>
 </tr>
 <tr>
-<td><code>GET /api/v4/projects/:id/pipelines?ref=&amp;scope=finished&amp;order_by=id&amp;sort=desc&amp;per_page=5</code></td>
-<td><code>ROLLCALL_PROCTOR_SOURCE=gitlab</code>, once per project per scan</td>
-<td>Finds the newest finished pipelines on the default branch, passed or failed</td>
-<td><code>read_api</code> (Reporter reads pipelines)</td>
+<td data-label="Call"><code>GET /api/v4/projects/:id/pipelines?ref=&amp;scope=finished&amp;order_by=id&amp;sort=desc&amp;per_page=5</code></td>
+<td data-label="When"><code>ROLLCALL_<wbr>PROCTOR_<wbr>SOURCE=gitlab</code>, once per project per scan</td>
+<td data-label="Why">Finds the newest finished pipelines on the default branch, passed or failed</td>
+<td data-label="Covered by"><code>read_api</code> (Reporter reads pipelines)</td>
 </tr>
 <tr>
-<td><code>GET /api/v4/projects/:id/pipelines/:pipeline_id/jobs?per_page=100</code></td>
-<td><code>ROLLCALL_PROCTOR_SOURCE=gitlab</code>, newest pipeline first until one ran the proctor job</td>
-<td>Finds that pipeline's proctor job id, following <code>Link</code> pagination to the same host</td>
-<td><code>read_api</code></td>
+<td data-label="Call"><code>GET /api/v4/projects/:id/pipelines/:pipeline_id/jobs?per_page=100</code></td>
+<td data-label="When"><code>ROLLCALL_<wbr>PROCTOR_<wbr>SOURCE=gitlab</code>, newest pipeline first until one ran the proctor job</td>
+<td data-label="Why">Finds that pipeline's proctor job id, following <code>Link</code> pagination to the same host</td>
+<td data-label="Covered by"><code>read_api</code></td>
 </tr>
 <tr>
-<td><code>GET /api/v4/projects/:id/jobs/:job_id/artifacts/:artifact_path</code></td>
-<td><code>ROLLCALL_PROCTOR_SOURCE=gitlab</code>, when a proctor job was found</td>
-<td>Reads the one report file (<code>proctor.json</code>) from that job's artifact; 404 means no report</td>
-<td><code>read_api</code> (Reporter reads job artifacts)</td>
+<td data-label="Call"><code>GET /api/v4/projects/:id/jobs/:job_id/artifacts/:artifact_path</code></td>
+<td data-label="When"><code>ROLLCALL_<wbr>PROCTOR_<wbr>SOURCE=gitlab</code>, when a proctor job was found</td>
+<td data-label="Why">Reads the one report file (<code>proctor.json</code>) from that job's artifact; 404 means no report</td>
+<td data-label="Covered by"><code>read_api</code> (Reporter reads job artifacts)</td>
 </tr>
 <tr>
-<td><code>GET /api/v4/personal_access_tokens/self</code></td>
-<td>Every scan</td>
-<td>Reads the token's own expiry date for the 14-day note (advisory)</td>
-<td>any valid token</td>
+<td data-label="Call"><code>GET /api/v4/personal_access_tokens/self</code></td>
+<td data-label="When">Every scan</td>
+<td data-label="Why">Reads the token's own expiry date for the 14-day note (advisory)</td>
+<td data-label="Covered by">any valid token</td>
 </tr>
 </tbody>
 </table></div>
@@ -132,32 +132,32 @@ through the REST API.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>api</code></td>
-<td>Read and write access to the whole API. Rollcall never writes, so a leaked <code>api</code> token would hand out powers Rollcall never uses</td>
+<td data-label="Scope"><code>api</code></td>
+<td data-label="Why not">Read and write access to the whole API. Rollcall never writes, so a leaked <code>api</code> token would hand out powers Rollcall never uses</td>
 </tr>
 <tr>
-<td><code>write_repository</code></td>
-<td>Push access. Rollcall never pushes</td>
+<td data-label="Scope"><code>write_<wbr>repository</code></td>
+<td data-label="Why not">Push access. Rollcall never pushes</td>
 </tr>
 <tr>
-<td><code>read_repository</code></td>
-<td>Git-over-HTTP pull. Rollcall never clones; it reads single files through the API, which <code>read_api</code> covers</td>
+<td data-label="Scope"><code>read_repository</code></td>
+<td data-label="Why not">Git-over-HTTP pull. Rollcall never clones; it reads single files through the API, which <code>read_api</code> covers</td>
 </tr>
 <tr>
-<td><code>read_user</code></td>
-<td>The <code>/user</code> profile. Rollcall never reads a profile; the expiry note uses <code>personal_access_tokens/self</code></td>
+<td data-label="Scope"><code>read_user</code></td>
+<td data-label="Why not">The <code>/user</code> profile. Rollcall never reads a profile; the expiry note uses <code>personal_<wbr>access_<wbr>tokens/<wbr>self</code></td>
 </tr>
 <tr>
-<td><code>read_registry</code>, <code>read_virtual_registry</code></td>
-<td>Container and package registries. Rollcall reads no images; the image tag comes from an export</td>
+<td data-label="Scope"><code>read_registry</code>, <code>read_<wbr>virtual_<wbr>registry</code></td>
+<td data-label="Why not">Container and package registries. Rollcall reads no images; the image tag comes from an export</td>
 </tr>
 <tr>
-<td><code>self_rotate</code></td>
-<td>Lets the token rotate itself. The stack maintainer rotates the token, never Rollcall</td>
+<td data-label="Scope"><code>self_rotate</code></td>
+<td data-label="Why not">Lets the token rotate itself. The stack maintainer rotates the token, never Rollcall</td>
 </tr>
 <tr>
-<td><code>create_runner</code>, <code>manage_runner</code>, <code>k8s_proxy</code>, <code>ai_features</code> and any admin scope</td>
-<td>Nothing Rollcall does</td>
+<td data-label="Scope"><code>create_runner</code>, <code>manage_runner</code>, <code>k8s_proxy</code>, <code>ai_features</code> and any admin scope</td>
+<td data-label="Why not">Nothing Rollcall does</td>
 </tr>
 </tbody>
 </table></div>
@@ -192,24 +192,24 @@ app has no PROCTOR report and the scan carries on.</li>
 </thead>
 <tbody>
 <tr>
-<td>Token</td>
-<td>The group access token <code>rollcall-scanner</code> on the <code>enterprise-apps</code> group: Reporter, <code>read_api</code> only. The project owner chose group reach (2026-11-06), so it can read the group's projects; the job asks only for the 13 it lists</td>
+<td data-label="What">Token</td>
+<td data-label="The stack&apos;s answer">The group access token <code>rollcall-scanner</code> on the <code>enterprise-apps</code> group: Reporter, <code>read_api</code> only. The project owner chose group reach (2026-11-06), so it can read the group's projects; the job asks only for the 13 it lists</td>
 </tr>
 <tr>
-<td>Where it lives</td>
-<td>Its value lives only in the CI/CD variable <code>ROLLCALL_GITLAB_TOKEN</code> on <code>enterprise-apps/rollcall</code>: masked, hidden, protected, not a file. The token itself is listed under the group's Settings &gt; Access tokens</td>
+<td data-label="What">Where it lives</td>
+<td data-label="The stack&apos;s answer">Its value lives only in the CI/CD variable <code>ROLLCALL_<wbr>GITLAB_<wbr>TOKEN</code> on <code>enterprise-apps/<wbr>rollcall</code>: masked, hidden, protected, not a file. The token itself is listed under the group's Settings &gt; Access tokens</td>
 </tr>
 <tr>
-<td>Expires</td>
-<td>2027-11-06. <code>scan</code> starts its note on 2027-10-23</td>
+<td data-label="What">Expires</td>
+<td data-label="The stack&apos;s answer">2027-11-06. <code>scan</code> starts its note on 2027-10-23</td>
 </tr>
 <tr>
-<td>Who rotates it</td>
-<td>The stack maintainer, a role, not a named person. Creating a group access token needs the Owner role on the group; a stack maintainer without it asks a group Owner for step 1 and does the rest</td>
+<td data-label="What">Who rotates it</td>
+<td data-label="The stack&apos;s answer">The stack maintainer, a role, not a named person. Creating a group access token needs the Owner role on the group; a stack maintainer without it asks a group Owner for step 1 and does the rest</td>
 </tr>
 <tr>
-<td>What uses it</td>
-<td>The <code>rollcall-scan</code> job, on the Monday schedule with <code>ROLLCALL_JOB=scan</code>, or started by hand</td>
+<td data-label="What">What uses it</td>
+<td data-label="The stack&apos;s answer">The <code>rollcall-scan</code> job, on the Monday schedule with <code>ROLLCALL_<wbr>JOB=scan</code>, or started by hand</td>
 </tr>
 </tbody>
 </table></div>

@@ -8,10 +8,10 @@
 <meta name="description" content="The JSON Schemas Rollcall&#039;s report, snapshots and inputs must match, and the suite that checks real output against them.">
 <meta name="docs-version" content="1.2.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/rollcall.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="contract.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -54,39 +54,39 @@ or a script should read Rollcall against these schemas, not against an example i
 </thead>
 <tbody>
 <tr>
-<td><code>report.schema.json</code></td>
-<td><code>rollcall report --format=json</code> and <code>GET /report.json</code>, public and internal views</td>
-<td>Rollcall</td>
+<td data-label="Schema"><code>report.schema.json</code></td>
+<td data-label="What it describes"><code>rollcall report --format=json</code> and <code>GET /<wbr>report.<wbr>json</code>, public and internal views</td>
+<td data-label="Who produces it">Rollcall</td>
 </tr>
 <tr>
-<td><code>snapshot.schema.json</code></td>
-<td>One stored scan, <code>&lt;ROLLCALL_STORE_DIR&gt;/&lt;date&gt;.json</code> (internal: it holds app ids)</td>
-<td>Rollcall</td>
+<td data-label="Schema"><code>snapshot.schema.json</code></td>
+<td data-label="What it describes">One stored scan, <code>&lt;ROLLCALL_<wbr>STORE_<wbr>DIR&gt;/<wbr>&lt;date&gt;.json</code> (internal: it holds app ids)</td>
+<td data-label="Who produces it">Rollcall</td>
 </tr>
 <tr>
-<td><code>images-export.schema.json</code></td>
-<td>The image list behind <code>ROLLCALL_IMAGES_FILE</code></td>
-<td>Any platform, or a hand-kept file</td>
+<td data-label="Schema"><code>images-export.schema.json</code></td>
+<td data-label="What it describes">The image list behind <code>ROLLCALL_<wbr>IMAGES_<wbr>FILE</code></td>
+<td data-label="Who produces it">Any platform, or a hand-kept file</td>
 </tr>
 <tr>
-<td><code>citadel-export.schema.json</code></td>
-<td>The Citadel registrations export behind <code>ROLLCALL_CITADEL_EXPORT</code></td>
-<td>A person or a job, from Citadel</td>
+<td data-label="Schema"><code>citadel-export.schema.json</code></td>
+<td data-label="What it describes">The Citadel registrations export behind <code>ROLLCALL_<wbr>CITADEL_<wbr>EXPORT</code></td>
+<td data-label="Who produces it">A person or a job, from Citadel</td>
 </tr>
 <tr>
-<td><code>owners.schema.json</code></td>
-<td>The owners file behind <code>ROLLCALL_OWNERS_FILE</code>: Rollcall's own <code>owners.json</code> (roles only) or a fleet's own (internal)</td>
-<td>The people who run Rollcall</td>
+<td data-label="Schema"><code>owners.schema.json</code></td>
+<td data-label="What it describes">The owners file behind <code>ROLLCALL_<wbr>OWNERS_<wbr>FILE</code>: Rollcall's own <code>owners.json</code> (roles only) or a fleet's own (internal)</td>
+<td data-label="Who produces it">The people who run Rollcall</td>
 </tr>
 <tr>
-<td><code>digest.schema.json</code></td>
-<td><code>rollcall digest --format=json</code> (internal: it names apps)</td>
-<td>Rollcall</td>
+<td data-label="Schema"><code>digest.schema.json</code></td>
+<td data-label="What it describes"><code>rollcall digest --format=json</code> (internal: it names apps)</td>
+<td data-label="Who produces it">Rollcall</td>
 </tr>
 <tr>
-<td><code>owners-check.schema.json</code></td>
-<td><code>rollcall owners --format=json</code>, the latest scan checked against the owners file (internal: it names apps)</td>
-<td>Rollcall</td>
+<td data-label="Schema"><code>owners-check.schema.json</code></td>
+<td data-label="What it describes"><code>rollcall owners --format=json</code>, the latest scan checked against the owners file (internal: it names apps)</td>
+<td data-label="Who produces it">Rollcall</td>
 </tr>
 </tbody>
 </table></div>

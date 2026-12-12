@@ -8,10 +8,10 @@
 <meta name="description" content="The rollcall commands, generated from the CLI, with the exit codes and what each one prints.">
 <meta name="docs-version" content="1.2.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/rollcall.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="commands.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -50,32 +50,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>rollcall advisories</code></td>
-<td>Check locked package versions against a saved Packagist security-advisories response.</td>
+<td data-label="Command"><code>rollcall advisories</code></td>
+<td data-label="What it does">Check locked package versions against a saved Packagist security-advisories response.</td>
 </tr>
 <tr>
-<td><code>rollcall digest</code></td>
-<td>Print (or write, or send) each opted-in owner's digest of what changed in their apps.</td>
+<td data-label="Command"><code>rollcall digest</code></td>
+<td data-label="What it does">Print (or write, or send) each opted-in owner's digest of what changed in their apps.</td>
 </tr>
 <tr>
-<td><code>rollcall drift</code></td>
-<td>Compare policy.json with a saved endoflife.date v1 product file.</td>
+<td data-label="Command"><code>rollcall drift</code></td>
+<td data-label="What it does">Compare policy.json with a saved endoflife.date v1 product file.</td>
 </tr>
 <tr>
-<td><code>rollcall owners</code></td>
-<td>List the scanned apps whose owner is unknown (no owners-file entry, or none confirmed within ROLLCALL_OWNERS_CONFIRM_DAYS); exit 1 when there is one.</td>
+<td data-label="Command"><code>rollcall owners</code></td>
+<td data-label="What it does">List the scanned apps whose owner is unknown (no owners-file entry, or none confirmed within ROLLCALL_OWNERS_CONFIRM_DAYS); exit 1 when there is one.</td>
 </tr>
 <tr>
-<td><code>rollcall prune</code></td>
-<td>Delete snapshots older than the retention window; the newest is never deleted.</td>
+<td data-label="Command"><code>rollcall prune</code></td>
+<td data-label="What it does">Delete snapshots older than the retention window; the newest is never deleted.</td>
 </tr>
 <tr>
-<td><code>rollcall report</code></td>
-<td>Print the fleet report from the stored snapshots.</td>
+<td data-label="Command"><code>rollcall report</code></td>
+<td data-label="What it does">Print the fleet report from the stored snapshots.</td>
 </tr>
 <tr>
-<td><code>rollcall scan</code></td>
-<td>Scan the fleet read-only and store a snapshot.</td>
+<td data-label="Command"><code>rollcall scan</code></td>
+<td data-label="What it does">Scan the fleet read-only and store a snapshot.</td>
 </tr>
 </tbody>
 </table></div>
@@ -92,19 +92,19 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--today=VALUE</code></td>
-<td>Override today's date (YYYY-MM-DD).</td>
-<td></td>
+<td data-label="Option"><code>--today=VALUE</code></td>
+<td data-label="Meaning">Override today's date (YYYY-MM-DD).</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--feed=VALUE</code></td>
-<td>Path to the saved Packagist security-advisories JSON.</td>
-<td></td>
+<td data-label="Option"><code>--feed=VALUE</code></td>
+<td data-label="Meaning">Path to the saved Packagist security-advisories JSON.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -121,34 +121,34 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--today=VALUE</code></td>
-<td>Override today's date (YYYY-MM-DD).</td>
-<td></td>
+<td data-label="Option"><code>--today=VALUE</code></td>
+<td data-label="Meaning">Override today's date (YYYY-MM-DD).</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--owner=VALUE</code></td>
-<td>Only this contact from the owners file.</td>
-<td></td>
+<td data-label="Option"><code>--owner=VALUE</code></td>
+<td data-label="Meaning">Only this contact from the owners file.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--format=VALUE</code></td>
-<td>text or json.</td>
-<td><code>text</code></td>
+<td data-label="Option"><code>--format=VALUE</code></td>
+<td data-label="Meaning">text or json.</td>
+<td data-label="Default"><code>text</code></td>
 </tr>
 <tr>
-<td><code>--out=VALUE</code></td>
-<td>Write one text file per digest into this directory instead of printing them.</td>
-<td></td>
+<td data-label="Option"><code>--out=VALUE</code></td>
+<td data-label="Meaning">Write one text file per digest into this directory instead of printing them.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--send</code></td>
-<td>Mail the digests. Needs ROLLCALL_DIGEST_MAIL_ENABLED=true, ROLLCALL_DIGEST_MAIL_DSN and ROLLCALL_DIGEST_MAIL_FROM.</td>
-<td></td>
+<td data-label="Option"><code>--send</code></td>
+<td data-label="Meaning">Mail the digests. Needs ROLLCALL_DIGEST_MAIL_ENABLED=true, ROLLCALL_DIGEST_MAIL_DSN and ROLLCALL_DIGEST_MAIL_FROM.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -165,24 +165,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--today=VALUE</code></td>
-<td>Override today's date (YYYY-MM-DD).</td>
-<td></td>
+<td data-label="Option"><code>--today=VALUE</code></td>
+<td data-label="Meaning">Override today's date (YYYY-MM-DD).</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--feed=VALUE</code></td>
-<td>Path to the saved endoflife.date JSON.</td>
-<td></td>
+<td data-label="Option"><code>--feed=VALUE</code></td>
+<td data-label="Meaning">Path to the saved endoflife.date JSON.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--component=VALUE</code></td>
-<td>Policy component to compare.</td>
-<td><code>php</code></td>
+<td data-label="Option"><code>--component=VALUE</code></td>
+<td data-label="Meaning">Policy component to compare.</td>
+<td data-label="Default"><code>php</code></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -199,19 +199,19 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--today=VALUE</code></td>
-<td>Override today's date (YYYY-MM-DD).</td>
-<td></td>
+<td data-label="Option"><code>--today=VALUE</code></td>
+<td data-label="Meaning">Override today's date (YYYY-MM-DD).</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--format=VALUE</code></td>
-<td>text or json.</td>
-<td><code>text</code></td>
+<td data-label="Option"><code>--format=VALUE</code></td>
+<td data-label="Meaning">text or json.</td>
+<td data-label="Default"><code>text</code></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -228,24 +228,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--today=VALUE</code></td>
-<td>Override today's date (YYYY-MM-DD).</td>
-<td></td>
+<td data-label="Option"><code>--today=VALUE</code></td>
+<td data-label="Meaning">Override today's date (YYYY-MM-DD).</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--days=VALUE</code></td>
-<td>Retention window in days (default: ROLLCALL_RETENTION_DAYS, 90; 0 keeps everything).</td>
-<td></td>
+<td data-label="Option"><code>--days=VALUE</code></td>
+<td data-label="Meaning">Retention window in days (default: ROLLCALL_RETENTION_DAYS, 90; 0 keeps everything).</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--dry-run</code></td>
-<td>List what would be deleted without deleting anything.</td>
-<td></td>
+<td data-label="Option"><code>--dry-run</code></td>
+<td data-label="Meaning">List what would be deleted without deleting anything.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -262,24 +262,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--today=VALUE</code></td>
-<td>Override today's date (YYYY-MM-DD).</td>
-<td></td>
+<td data-label="Option"><code>--today=VALUE</code></td>
+<td data-label="Meaning">Override today's date (YYYY-MM-DD).</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--format=VALUE</code></td>
-<td>text, json or prometheus.</td>
-<td><code>text</code></td>
+<td data-label="Option"><code>--format=VALUE</code></td>
+<td data-label="Meaning">text, json or prometheus.</td>
+<td data-label="Default"><code>text</code></td>
 </tr>
 <tr>
-<td><code>--internal</code></td>
-<td>Include the per-app list. Internal only: do not publish it.</td>
-<td></td>
+<td data-label="Option"><code>--internal</code></td>
+<td data-label="Meaning">Include the per-app list. Internal only: do not publish it.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -296,19 +296,19 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--today=VALUE</code></td>
-<td>Override today's date (YYYY-MM-DD).</td>
-<td></td>
+<td data-label="Option"><code>--today=VALUE</code></td>
+<td data-label="Meaning">Override today's date (YYYY-MM-DD).</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--prune=VALUE</code></td>
-<td>After saving, delete snapshots older than this many days (default: ROLLCALL_RETENTION_DAYS, 90; 0 keeps everything).</td>
-<td></td>
+<td data-label="Option"><code>--prune=VALUE</code></td>
+<td data-label="Meaning">After saving, delete snapshots older than this many days (default: ROLLCALL_RETENTION_DAYS, 90; 0 keeps everything).</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -323,39 +323,39 @@
 </thead>
 <tbody>
 <tr>
-<td><code>-h</code>, <code>--help</code></td>
-<td>Display help for the given command. When no command is given display help for the list command</td>
-<td></td>
+<td data-label="Option"><code>-h</code>, <code>--help</code></td>
+<td data-label="Meaning">Display help for the given command. When no command is given display help for the list command</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>-q</code>, <code>--quiet</code></td>
-<td>Only errors are displayed. All other output is suppressed</td>
-<td></td>
+<td data-label="Option"><code>-q</code>, <code>--quiet</code></td>
+<td data-label="Meaning">Only errors are displayed. All other output is suppressed</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td>`-v</td>
-<td>-vv</td>
-<td>-vvv<code>, </code>--verbose`</td>
+<td data-label="Option">`-v</td>
+<td data-label="Meaning">-vv</td>
+<td data-label="Default">-vvv<code>, </code>--verbose`</td>
 </tr>
 <tr>
-<td><code>-V</code>, <code>--version</code></td>
-<td>Display this application version</td>
-<td></td>
+<td data-label="Option"><code>-V</code>, <code>--version</code></td>
+<td data-label="Meaning">Display this application version</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--ansi</code></td>
-<td>Force (or disable --no-ansi) ANSI output</td>
-<td></td>
+<td data-label="Option"><code>--ansi</code></td>
+<td data-label="Meaning">Force (or disable --no-ansi) ANSI output</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--no-ansi</code></td>
-<td>Negate the &quot;--ansi&quot; option</td>
-<td></td>
+<td data-label="Option"><code>--no-ansi</code></td>
+<td data-label="Meaning">Negate the &quot;--ansi&quot; option</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>-n</code>, <code>--no-interaction</code></td>
-<td>Do not ask any interactive question</td>
-<td></td>
+<td data-label="Option"><code>-n</code>, <code>--no-interaction</code></td>
+<td data-label="Meaning">Do not ask any interactive question</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>

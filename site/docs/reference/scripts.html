@@ -8,10 +8,10 @@
 <meta name="description" content="Which Rollcall commands are one PHP command for every OS, which ship as a PowerShell and bash pair, and which run only inside Citadel&#039;s container.">
 <meta name="docs-version" content="1.2.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/rollcall.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="scripts.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -55,32 +55,32 @@ shell on the host.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>php bin/rollcall</code> (<code>vendor/bin/rollcall</code> in an install)</td>
-<td>The CLI: <code>scan</code>, <code>report</code>, <code>digest</code>, <code>owners</code>, <code>drift</code>, <code>advisories</code>, <code>prune</code></td>
+<td data-label="Command"><code>php bin/<wbr>rollcall</code> (<code>vendor/<wbr>bin/<wbr>rollcall</code> in an install)</td>
+<td data-label="What it does">The CLI: <code>scan</code>, <code>report</code>, <code>digest</code>, <code>owners</code>, <code>drift</code>, <code>advisories</code>, <code>prune</code></td>
 </tr>
 <tr>
-<td><code>php bin/docs-site.php</code> (<code>composer docs</code>)</td>
-<td>Builds the docs site from <code>docs/</code></td>
+<td data-label="Command"><code>php bin/<wbr>docs-site.<wbr>php</code> (<code>composer docs</code>)</td>
+<td data-label="What it does">Builds the docs site from <code>docs/</code></td>
 </tr>
 <tr>
-<td><code>php bin/agent-ready.php</code> (<code>composer site:agent-ready</code>)</td>
-<td>Writes the Markdown twins, <code>llms.txt</code> and the sitemap</td>
+<td data-label="Command"><code>php bin/<wbr>agent-ready.<wbr>php</code> (<code>composer site:<wbr>agent-ready</code>)</td>
+<td data-label="What it does">Writes the Markdown twins, <code>llms.txt</code> and the sitemap</td>
 </tr>
 <tr>
-<td><code>php tools/versions-table.php</code> (<code>composer site:versions</code>)</td>
-<td>Regenerates the front page versions table from CREED's policy</td>
+<td data-label="Command"><code>php tools/<wbr>versions-table.<wbr>php</code> (<code>composer site:<wbr>versions</code>)</td>
+<td data-label="What it does">Regenerates the front page versions table from CREED's policy</td>
 </tr>
 <tr>
-<td><code>php bin/quickstart-versions.php</code> (<code>composer site:versions</code>)</td>
-<td>Regenerates the quick-start printout's policy values in <code>site/index.html</code> and <code>site/index.md</code> from CREED's policy, between the <code>quickstart-versions</code> markers</td>
+<td data-label="Command"><code>php bin/<wbr>quickstart-versions.<wbr>php</code> (<code>composer site:<wbr>versions</code>)</td>
+<td data-label="What it does">Regenerates the quick-start printout's policy values in <code>site/index.html</code> and <code>site/index.md</code> from CREED's policy, between the <code>quickstart-versions</code> markers</td>
 </tr>
 <tr>
-<td><code>composer site:versions-check</code></td>
-<td>Fails when the front page versions table or the quick-start printout's policy values are stale; runs in <code>composer ci</code></td>
+<td data-label="Command"><code>composer site:<wbr>versions-check</code></td>
+<td data-label="What it does">Fails when the front page versions table or the quick-start printout's policy values are stale; runs in <code>composer ci</code></td>
 </tr>
 <tr>
-<td><code>php tools/creed-copy-check.php</code> (<code>composer creed-copy:check</code>)</td>
-<td>Proves the CREED copy has not drifted</td>
+<td data-label="Command"><code>php tools/<wbr>creed-copy-check.<wbr>php</code> (<code>composer creed-copy:<wbr>check</code>)</td>
+<td data-label="What it does">Proves the CREED copy has not drifted</td>
 </tr>
 </tbody>
 </table></div>
@@ -95,14 +95,14 @@ shell on the host.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>scripts/a11y.ps1</code></td>
-<td><code>scripts/a11y.sh</code></td>
-<td>The front page accessibility gate: Preflight's a11y checker (vendored in <code>tools/a11y/check.mjs</code>, pinned by <code>tests/A11yCheckerPinTest.php</code>) in Docker, the same image and inputs as the <code>a11y-site</code> CI job</td>
+<td data-label="Windows (PowerShell)"><code>scripts/a11y.ps1</code></td>
+<td data-label="Linux and macOS (bash)"><code>scripts/a11y.sh</code></td>
+<td data-label="What they do">The front page accessibility gate: Preflight's a11y checker (vendored in <code>tools/<wbr>a11y/<wbr>check.<wbr>mjs</code>, pinned by <code>tests/<wbr>A11yCheckerPinTest.<wbr>php</code>) in Docker, the same image and inputs as the <code>a11y-site</code> CI job</td>
 </tr>
 <tr>
-<td><code>scripts/dashboard-a11y.ps1</code></td>
-<td><code>scripts/dashboard-a11y.sh</code></td>
-<td>The dashboard accessibility gate: renders the public, internal and empty-state dashboard pages with PHPUnit, from Laravel and from the raw-PHP entry point (styled with the bundled WayneUI stylesheet), server-renders the Vue page and fails unless it matches the Laravel page (<code>tools/vue-dashboard/parity.mjs</code>), then runs the same axe-core check on all nine, in Docker</td>
+<td data-label="Windows (PowerShell)"><code>scripts/dashboard-a11y.ps1</code></td>
+<td data-label="Linux and macOS (bash)"><code>scripts/<wbr>dashboard-a11y.<wbr>sh</code></td>
+<td data-label="What they do">The dashboard accessibility gate: renders the public, internal and empty-state dashboard pages with PHPUnit, from Laravel and from the raw-PHP entry point (styled with the bundled WayneUI stylesheet), server-renders the Vue page and fails unless it matches the Laravel page (<code>tools/<wbr>vue-dashboard/<wbr>parity.<wbr>mjs</code>), then runs the same axe-core check on all nine, in Docker</td>
 </tr>
 </tbody>
 </table></div>
@@ -120,20 +120,20 @@ and owns them (<code>deploy/.squire.json</code>):</p>
 </thead>
 <tbody>
 <tr>
-<td><code>deploy/build.sh</code></td>
-<td>At image build time, as root, with <code>/bin/sh</code></td>
+<td data-label="File"><code>deploy/build.sh</code></td>
+<td data-label="When Citadel runs it">At image build time, as root, with <code>/bin/sh</code></td>
 </tr>
 <tr>
-<td><code>deploy/deployments/001-first-release.sh</code></td>
-<td>Once, when the first release starts</td>
+<td data-label="File"><code>deploy/<wbr>deployments/<wbr>001-first-release.<wbr>sh</code></td>
+<td data-label="When Citadel runs it">Once, when the first release starts</td>
 </tr>
 <tr>
-<td><code>deploy/.squire/portable/squire-entrypoint.sh</code></td>
-<td>Each time the portable image starts (OpenShift, Coolify, raw Docker), as the container entrypoint</td>
+<td data-label="File"><code>deploy/.squire/<wbr>portable/<wbr>squire-entrypoint.<wbr>sh</code></td>
+<td data-label="When Citadel runs it">Each time the portable image starts (OpenShift, Coolify, raw Docker), as the container entrypoint</td>
 </tr>
 <tr>
-<td><code>deploy/scripts/release.sh</code></td>
-<td>After every Quick Update (the post-script), and from the first-release hook</td>
+<td data-label="File"><code>deploy/<wbr>scripts/<wbr>release.<wbr>sh</code></td>
+<td data-label="When Citadel runs it">After every Quick Update (the post-script), and from the first-release hook</td>
 </tr>
 </tbody>
 </table></div>
@@ -149,8 +149,8 @@ It still keeps to POSIX sh and macOS-safe tools, like every <code>.sh</code> her
 </thead>
 <tbody>
 <tr>
-<td><code>tools/creed-copy-refresh.sh</code></td>
-<td>The weekly <code>creed-copy-refresh</code> job (or a web pipeline on main): re-exports the CREED copy from CREED main, rebuilds the versions table, docs and agent-ready files, runs <code>composer creed-copy:check</code> and <code>composer ci</code>, and pushes to main with the job token only when both pass</td>
+<td data-label="File"><code>tools/<wbr>creed-copy-refresh.<wbr>sh</code></td>
+<td data-label="When GitLab runs it">The weekly <code>creed-copy-refresh</code> job (or a web pipeline on main): re-exports the CREED copy from CREED main, rebuilds the versions table, docs and agent-ready files, runs <code>composer creed-copy:<wbr>check</code> and <code>composer ci</code>, and pushes to main with the job token only when both pass</td>
 </tr>
 </tbody>
 </table></div>

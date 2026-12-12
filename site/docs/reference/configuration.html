@@ -8,10 +8,10 @@
 <meta name="description" content="Every Rollcall setting is an environment variable; the table is generated and the GitLab setup follows it.">
 <meta name="docs-version" content="1.2.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/rollcall.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="configuration.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -53,184 +53,184 @@
 </thead>
 <tbody>
 <tr>
-<td>ROLLCALL_AUTH_PACKAGES</td>
-<td>Comma-separated Composer packages that count as an auth package</td>
-<td>the built-in list</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_AUTH_PACKAGES</td>
+<td data-label="Meaning">Comma-separated Composer packages that count as an auth package</td>
+<td data-label="Default">the built-in list</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_CITADEL_EXPORT</td>
-<td>Citadel's saved registrations export, used instead of ROLLCALL_IMAGES_FILE (not both): base images plus forced upgrade dates. See the Citadel guide</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_CITADEL_EXPORT</td>
+<td data-label="Meaning">Citadel's saved registrations export, used instead of ROLLCALL_IMAGES_FILE (not both): base images plus forced upgrade dates. See the Citadel guide</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_DASHBOARD_ENABLED</td>
-<td>Laravel and raw PHP: serve the dashboard page</td>
-<td><code>false</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_DASHBOARD_ENABLED</td>
+<td data-label="Meaning">Laravel and raw PHP: serve the dashboard page</td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_DASHBOARD_INERTIA</td>
-<td>Laravel + Inertia: answer the dashboard routes with the app's Vue page (Rollcall/Dashboard, published with vendor:publish --tag=rollcall-inertia) instead of the Blade view; same switches, same report. Needs inertiajs/inertia-laravel</td>
-<td><code>false</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_DASHBOARD_INERTIA</td>
+<td data-label="Meaning">Laravel + Inertia: answer the dashboard routes with the app's Vue page (Rollcall/Dashboard, published with vendor:publish --tag=rollcall-inertia) instead of the Blade view; same switches, same report. Needs inertiajs/inertia-laravel</td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_DASHBOARD_PATH</td>
-<td>Laravel: dashboard URL path</td>
-<td><code>rollcall</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_DASHBOARD_PATH</td>
+<td data-label="Meaning">Laravel: dashboard URL path</td>
+<td data-label="Default"><code>rollcall</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_DIGEST_MAIL_DSN</td>
-<td>Symfony Mailer DSN for sending, such as smtp://mail.example.test:25. A secret: never in git, never printed</td>
-<td>none</td>
-<td>src/Config.php</td>
+<td data-label="Variable">ROLLCALL_DIGEST_MAIL_DSN</td>
+<td data-label="Meaning">Symfony Mailer DSN for sending, such as smtp://mail.example.test:25. A secret: never in git, never printed</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_DIGEST_MAIL_ENABLED</td>
-<td>Allow <code>rollcall digest --send</code> to mail</td>
-<td><code>false</code></td>
-<td>src/Config.php</td>
+<td data-label="Variable">ROLLCALL_DIGEST_MAIL_ENABLED</td>
+<td data-label="Meaning">Allow <code>rollcall digest --send</code> to mail</td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_DIGEST_MAIL_FROM</td>
-<td>The from address of the digests</td>
-<td>none</td>
-<td>src/Config.php</td>
+<td data-label="Variable">ROLLCALL_DIGEST_MAIL_FROM</td>
+<td data-label="Meaning">The from address of the digests</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_GITLAB_GROUPS</td>
-<td>Comma-separated group ids or paths; subgroups are included. Ignored when ROLLCALL_GITLAB_PROJECTS is set</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_GITLAB_GROUPS</td>
+<td data-label="Meaning">Comma-separated group ids or paths; subgroups are included. Ignored when ROLLCALL_GITLAB_PROJECTS is set</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_GITLAB_PROJECTS</td>
-<td>Comma-separated full group/project paths; when set, only those projects are scanned and no group is listed</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_GITLAB_PROJECTS</td>
+<td data-label="Meaning">Comma-separated full group/project paths; when set, only those projects are scanned and no group is listed</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_GITLAB_TOKEN</td>
-<td>A GitLab group or project access token (a bot), or a service account's token, with the read_api scope only, the Reporter role and an expiry. The stack's is the group token rollcall-scanner, rotated by the stack maintainer (docs/security.md). Never in git, never logged, never printed</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_GITLAB_TOKEN</td>
+<td data-label="Meaning">A GitLab group or project access token (a bot), or a service account's token, with the read_api scope only, the Reporter role and an expiry. The stack's is the group token rollcall-scanner, rotated by the stack maintainer (docs/security.md). Never in git, never logged, never printed</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_GITLAB_URL</td>
-<td>https:// base URL of the GitLab instance</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_GITLAB_URL</td>
+<td data-label="Meaning">https:// base URL of the GitLab instance</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_IMAGES_FILE</td>
-<td>Export of the app list: {&quot;apps&quot;: [{&quot;project&quot;: &quot;group/project&quot;, &quot;image&quot;: &quot;php:8.4-apache&quot;}]}</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_IMAGES_FILE</td>
+<td data-label="Meaning">Export of the app list: {&quot;apps&quot;: [{&quot;project&quot;: &quot;group/project&quot;, &quot;image&quot;: &quot;php:8.4-apache&quot;}]}</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_INTERNAL_ENABLED</td>
-<td>Laravel and raw PHP: serve the per-app page (Laravel at <code>&lt;path&gt;/apps</code> behind your sign-in middleware; raw PHP only where you call rollcall_dashboard(['internal' =&gt; true]) behind your sign-in)</td>
-<td><code>false</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_INTERNAL_ENABLED</td>
+<td data-label="Meaning">Laravel and raw PHP: serve the per-app page (Laravel at <code>&lt;path&gt;/<wbr>apps</code> behind your sign-in middleware; raw PHP only where you call rollcall_dashboard(['internal' =&gt; true]) behind your sign-in)</td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_METRICS_ALLOW</td>
-<td>Comma-separated scraper IP addresses (exact match)</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_METRICS_ALLOW</td>
+<td data-label="Meaning">Comma-separated scraper IP addresses (exact match)</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_METRICS_ENABLED</td>
-<td>Turn metrics on (CLI report --format=prometheus and /metrics)</td>
-<td><code>false</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_METRICS_ENABLED</td>
+<td data-label="Meaning">Turn metrics on (CLI report --format=prometheus and /metrics)</td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_METRICS_TOKEN</td>
-<td>Bearer token a scraper must present</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_METRICS_TOKEN</td>
+<td data-label="Meaning">Bearer token a scraper must present</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_OWNERS_CONFIRM_DAYS</td>
-<td>How long an owners-file entry's &quot;confirmed&quot; date counts; past it, <code>rollcall owners</code> calls that owner unknown and exits 1</td>
-<td><code>365</code> (0 turns the check off)</td>
-<td>src/Config.php</td>
+<td data-label="Variable">ROLLCALL_OWNERS_CONFIRM_DAYS</td>
+<td data-label="Meaning">How long an owners-file entry's &quot;confirmed&quot; date counts; past it, <code>rollcall owners</code> calls that owner unknown and exits 1</td>
+<td data-label="Default"><code>365</code> (0 turns the check off)</td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_OWNERS_FILE</td>
-<td>Owners file for the digests: who answers for which apps, and who opted in with &quot;digest&quot;: true. Rollcall's own, for the stack's projects, is owners.json in the repo (roles only); keep another fleet's outside a public repo</td>
-<td>none (no digests)</td>
-<td>src/Config.php</td>
+<td data-label="Variable">ROLLCALL_OWNERS_FILE</td>
+<td data-label="Meaning">Owners file for the digests: who answers for which apps, and who opted in with &quot;digest&quot;: true. Rollcall's own, for the stack's projects, is owners.json in the repo (roles only); keep another fleet's outside a public repo</td>
+<td data-label="Default">none (no digests)</td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_POLICY_FILE</td>
-<td>Path to CREED's policy.json</td>
-<td>none (required for report, drift)</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_POLICY_FILE</td>
+<td data-label="Meaning">Path to CREED's policy.json</td>
+<td data-label="Default">none (required for report, drift)</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_PROCTOR_ARTIFACT</td>
-<td>ROLLCALL_PROCTOR_SOURCE=gitlab: the PROCTOR --format=json report's path inside that job's artifact</td>
-<td><code>proctor.json</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_PROCTOR_ARTIFACT</td>
+<td data-label="Meaning">ROLLCALL_PROCTOR_SOURCE=gitlab: the PROCTOR --format=json report's path inside that job's artifact</td>
+<td data-label="Default"><code>proctor.json</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_PROCTOR_DIR</td>
-<td>PROCTOR JSON reports, one per app: group/project is read from group__project.json. Not read when ROLLCALL_PROCTOR_SOURCE is gitlab</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_PROCTOR_DIR</td>
+<td data-label="Meaning">PROCTOR JSON reports, one per app: group/project is read from group__project.json. Not read when ROLLCALL_PROCTOR_SOURCE is gitlab</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_PROCTOR_JOB</td>
-<td>ROLLCALL_PROCTOR_SOURCE=gitlab: the CI job whose artifact holds the report; set it when Preflight's proctor component is included with another job_name</td>
-<td><code>proctor</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_PROCTOR_JOB</td>
+<td data-label="Meaning">ROLLCALL_PROCTOR_SOURCE=gitlab: the CI job whose artifact holds the report; set it when Preflight's proctor component is included with another job_name</td>
+<td data-label="Default"><code>proctor</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_PROCTOR_SOURCE</td>
-<td>Where PROCTOR reports come from: directory (ROLLCALL_PROCTOR_DIR) or gitlab (each project's proctor job artifact from its newest finished default-branch pipeline, read with the same read_api token and GitLab settings). See the architecture page</td>
-<td><code>directory</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_PROCTOR_SOURCE</td>
+<td data-label="Meaning">Where PROCTOR reports come from: directory (ROLLCALL_PROCTOR_DIR) or gitlab (each project's proctor job artifact from its newest finished default-branch pipeline, read with the same read_api token and GitLab settings). See the architecture page</td>
+<td data-label="Default"><code>directory</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_PUBLIC_REPORT_ENABLED</td>
-<td>Serve GET /report.json (public counts only)</td>
-<td><code>false</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_PUBLIC_REPORT_ENABLED</td>
+<td data-label="Meaning">Serve GET /report.json (public counts only)</td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_REPOS_DIR</td>
-<td>Fixture repositories as <code>&lt;group&gt;/&lt;project&gt;/composer.{json,lock}</code>, plus <code>booster-hop.json</code> where an app has one</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_REPOS_DIR</td>
+<td data-label="Meaning">Fixture repositories as <code>&lt;group&gt;/<wbr>&lt;project&gt;/<wbr>composer.{json,<wbr>lock}</code>, plus <code>booster-hop.<wbr>json</code> where an app has one</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_RETENTION_DAYS</td>
-<td>How many days of snapshots to keep; the newest is never deleted</td>
-<td><code>90</code> (0 keeps everything)</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_RETENTION_DAYS</td>
+<td data-label="Meaning">How many days of snapshots to keep; the newest is never deleted</td>
+<td data-label="Default"><code>90</code> (0 keeps everything)</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_SOURCE</td>
-<td>directory (fixtures) or gitlab</td>
-<td><code>directory</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_SOURCE</td>
+<td data-label="Meaning">directory (fixtures) or gitlab</td>
+<td data-label="Default"><code>directory</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_STORE_DIR</td>
-<td>Snapshot directory, the only place Rollcall writes</td>
-<td><code>var/snapshots</code></td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_STORE_DIR</td>
+<td data-label="Meaning">Snapshot directory, the only place Rollcall writes</td>
+<td data-label="Default"><code>var/snapshots</code></td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 <tr>
-<td>ROLLCALL_WAYNEUI_CSS</td>
-<td>Laravel and raw PHP: https:// or absolute URL of WayneUI's stylesheet for the dashboard</td>
-<td>none</td>
-<td>config/rollcall.php</td>
+<td data-label="Variable">ROLLCALL_WAYNEUI_CSS</td>
+<td data-label="Meaning">Laravel and raw PHP: https:// or absolute URL of WayneUI's stylesheet for the dashboard</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">config/rollcall.php</td>
 </tr>
 </tbody>
 </table></div>

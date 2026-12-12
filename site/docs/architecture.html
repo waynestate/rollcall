@@ -8,10 +8,10 @@
 <meta name="description" content="A framework-free core plus thin entry points, a generated copy of CREED&#039;s policy reader, three data sources and the decisions behind them.">
 <meta name="docs-version" content="1.2.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<link rel="stylesheet" href="../docs/theme/rollcall.css">
+<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="architecture.md">
-<script src="../assets/docs.js" defer></script>
+<script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -69,19 +69,19 @@ and <code>composer ci</code>, and pushes to main only when both pass. A red run 
 </thead>
 <tbody>
 <tr>
-<td>Repositories (<code>composer.json</code>, <code>composer.lock</code>, <code>booster-hop.json</code>)</td>
-<td><code>RepositorySource</code></td>
-<td>a directory of fixtures; GitLab over PSR-18, tested against recorded responses</td>
+<td data-label="Source">Repositories (<code>composer.json</code>, <code>composer.lock</code>, <code>booster-hop.json</code>)</td>
+<td data-label="Interface"><code>RepositorySource</code></td>
+<td data-label="Adapters">a directory of fixtures; GitLab over PSR-18, tested against recorded responses</td>
 </tr>
 <tr>
-<td>Runtime image per app</td>
-<td><code>ImageSource</code></td>
-<td>a JSON export of the app list from any platform, or Citadel's own registrations export (which adds forced upgrade dates)</td>
+<td data-label="Source">Runtime image per app</td>
+<td data-label="Interface"><code>ImageSource</code></td>
+<td data-label="Adapters">a JSON export of the app list from any platform, or Citadel's own registrations export (which adds forced upgrade dates)</td>
 </tr>
 <tr>
-<td>PROCTOR result</td>
-<td><code>ProctorReportSource</code></td>
-<td>a directory of PROCTOR <code>--format=json</code> reports (the default); or, with <code>ROLLCALL_PROCTOR_SOURCE=gitlab</code>, each project's proctor job artifact in GitLab CI</td>
+<td data-label="Source">PROCTOR result</td>
+<td data-label="Interface"><code>ProctorReportSource</code></td>
+<td data-label="Adapters">a directory of PROCTOR <code>--format=json</code> reports (the default); or, with <code>ROLLCALL_<wbr>PROCTOR_<wbr>SOURCE=gitlab</code>, each project's proctor job artifact in GitLab CI</td>
 </tr>
 </tbody>
 </table></div>

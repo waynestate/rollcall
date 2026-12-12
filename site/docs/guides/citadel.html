@@ -8,10 +8,10 @@
 <meta name="description" content="Read base images and forced upgrade dates from a saved Citadel export, in Citadel&#039;s own field names. Rollcall never calls Citadel.">
 <meta name="docs-version" content="1.2.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/rollcall.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="citadel.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -71,29 +71,29 @@ The schema is <code>contract/citadel-export.schema.json</code>; extra fields are
 </thead>
 <tbody>
 <tr>
-<td><code>applications[].repository</code></td>
-<td>The GitLab <code>group/project</code> an application deploys from</td>
-<td>Joins the app to the repository the scan read</td>
+<td data-label="Field"><code>applications[].repository</code></td>
+<td data-label="What it is in Citadel">The GitLab <code>group/project</code> an application deploys from</td>
+<td data-label="What Rollcall does with it">Joins the app to the repository the scan read</td>
 </tr>
 <tr>
-<td><code>applications[].base_image</code></td>
-<td>The base image of the application's active deployment</td>
-<td>Reads the PHP version (<code>8.4r5</code> is PHP 8.4)</td>
+<td data-label="Field"><code>applications[].base_image</code></td>
+<td data-label="What it is in Citadel">The base image of the application's active deployment</td>
+<td data-label="What Rollcall does with it">Reads the PHP version (<code>8.4r5</code> is PHP 8.4)</td>
 </tr>
 <tr>
-<td><code>base_image_upgrades[].old_image</code></td>
-<td>The image being retired</td>
-<td>Every app on that image gets the due date</td>
+<td data-label="Field"><code>base_image_upgrades[].old_image</code></td>
+<td data-label="What it is in Citadel">The image being retired</td>
+<td data-label="What Rollcall does with it">Every app on that image gets the due date</td>
 </tr>
 <tr>
-<td><code>base_image_upgrades[].due_date</code></td>
-<td>The day Citadel forces the upgrade, <code>YYYY-MM-DD</code></td>
-<td>The earliest pending date per image counts</td>
+<td data-label="Field"><code>base_image_upgrades[].due_date</code></td>
+<td data-label="What it is in Citadel">The day Citadel forces the upgrade, <code>YYYY-MM-DD</code></td>
+<td data-label="What Rollcall does with it">The earliest pending date per image counts</td>
 </tr>
 <tr>
-<td><code>base_image_upgrades[].completed</code></td>
-<td>Whether that upgrade is done</td>
-<td>Only <code>false</code> counts; a done upgrade is ignored</td>
+<td data-label="Field"><code>base_image_upgrades[].completed</code></td>
+<td data-label="What it is in Citadel">Whether that upgrade is done</td>
+<td data-label="What Rollcall does with it">Only <code>false</code> counts; a done upgrade is ignored</td>
 </tr>
 </tbody>
 </table></div>

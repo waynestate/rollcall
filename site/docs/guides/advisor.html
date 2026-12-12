@@ -8,10 +8,10 @@
 <meta name="description" content="Rollcall ships an ADVISOR module with three read-only tools that answer public counts only.">
 <meta name="docs-version" content="1.2.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/rollcall.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="advisor.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -63,16 +63,16 @@ empty store each one says so in plain words and names <code>rollcall scan</code>
 </thead>
 <tbody>
 <tr>
-<td><code>rollcall_fleet_summary</code></td>
-<td>Counts from the latest snapshot: apps by PHP image, declared floor, Laravel line, auth package, PROCTOR result, MySQL 5.6 CI job state and Booster hop result, drift per kind, progress since the previous scan, forced image upgrades (<code>forced_upgrades</code>: pending, overdue, next due), and the snapshot date</td>
+<td data-label="Tool"><code>rollcall_<wbr>fleet_<wbr>summary</code></td>
+<td data-label="What it answers">Counts from the latest snapshot: apps by PHP image, declared floor, Laravel line, auth package, PROCTOR result, MySQL 5.6 CI job state and Booster hop result, drift per kind, progress since the previous scan, forced image upgrades (<code>forced_upgrades</code>: pending, overdue, next due), and the snapshot date</td>
 </tr>
 <tr>
-<td><code>rollcall_burn_down</code></td>
-<td>The dated EOL series, one point per scan day, each with its counts per support state, PHP minor and Laravel major; optional <code>days</code> (an integer, 1 to 365) keeps only the most recent days</td>
+<td data-label="Tool"><code>rollcall_<wbr>burn_<wbr>down</code></td>
+<td data-label="What it answers">The dated EOL series, one point per scan day, each with its counts per support state, PHP minor and Laravel major; optional <code>days</code> (an integer, 1 to 365) keeps only the most recent days</td>
 </tr>
 <tr>
-<td><code>rollcall_supported_versions</code></td>
-<td>Every version in CREED's policy, grouped by what it says today: active, security only, or end of life</td>
+<td data-label="Tool"><code>rollcall_<wbr>supported_<wbr>versions</code></td>
+<td data-label="What it answers">Every version in CREED's policy, grouped by what it says today: active, security only, or end of life</td>
 </tr>
 </tbody>
 </table></div>
