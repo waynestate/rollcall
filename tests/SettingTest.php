@@ -16,7 +16,7 @@ require_once __DIR__ . '/fixtures/playbook-stub.php';
 /**
  * ROLLCALL_GITLAB_URL is a WSU value: the environment wins, then PLAYBOOK
  * (the stub above stands in for the private package), then null. The GitLab
- * token never comes through here, so it has no test in this file.
+ * token sits in ENVIRONMENT_ONLY, so it never comes from Playbook.
  */
 final class SettingTest extends TestCase
 {
@@ -51,6 +51,27 @@ final class SettingTest extends TestCase
 
         $this->assertSame('https://cas.example.test', Setting::get(self::KEY));
         $this->assertSame('https://cas.example.test', Config::fromEnv([])->gitlabUrl);
+    }
+
+    public function test_an_environment_only_key_never_falls_back_to_playbook(): void
+    {
+        $key = 'ROLLCALL_GITLAB_TOKEN';
+        $this->assertContains($key, Setting::ENVIRONMENT_ONLY);
+        putenv($key);
+        unset($_ENV[$key], $_SERVER[$key]);
+        Playbook::setValues([$key => 'glpat-never-from-playbook']);
+
+        $this->assertNull(Setting::get($key));
+    }
+
+    public function test_env_never_asks_playbook(): void
+    {
+        Playbook::setValues([self::KEY => 'https://playbook.example.test']);
+
+        $this->assertNull(Setting::env(self::KEY));
+
+        putenv(self::KEY . '=https://env.example.test');
+        $this->assertSame('https://env.example.test', Setting::env(self::KEY));
     }
 
     public function test_a_missing_value_keeps_the_fatal_error_with_the_new_hint(): void

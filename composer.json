@@ -89,6 +89,7 @@
         ],
         "docs": "php bin/docs-site.php",
         "docs:check": "php bin/docs-site.php --check",
+        "setting:check": "php bin/setting-sync.php --check",
         "a11y": "echo \"Front page accessibility gate (axe-core in Playwright, needs Docker): run scripts/a11y.sh on Linux and macOS or scripts/a11y.ps1 on Windows. It stays out of composer ci because CI has no browser.\"",
         "ci": [
             "@composer validate --strict",
@@ -98,13 +99,14 @@
             "@docs:check",
             "@site:versions-check",
             "phpstan analyse --memory-limit=1G",
+            "@setting:check",
             "@composer audit"
         ],
         "stack-parts": "@php ../advisor/bin/advisor stack-parts --write=README.md",
         "stack-parts:check": "@php ../advisor/bin/advisor stack-parts --check=README.md"
     },
     "scripts-descriptions": {
-        "ci": "Run every CI check: manifest, tests, style, agent-ready files, docs site, front page generated regions, static analysis, audit",
+        "ci": "Run every CI check: manifest, tests, style, agent-ready files, docs site, front page generated regions, static analysis, setting sync, audit",
         "creed-copy:check": "Prove the generated CREED copy in src/Creed has not drifted (needs CREED_PATH set to a CREED checkout)",
         "site:agent-ready": "Rewrite the Markdown twins, llms.txt, llms-full.txt, robots.txt and sitemap.xml in site/ (Squire's agent-ready kit).",
         "site:agent-ready-check": "Fail when the agent-ready files are stale, a page lacks its Markdown link, a prompt drifts from the docs, or the kit was edited here.",
@@ -112,6 +114,7 @@
         "site:versions-check": "Fail when the front page versions table or the quick-start printout's policy values are stale. Judged as of the date stored in each start marker unless --date is passed.",
         "docs": "Build the docs site from docs/ into site/docs/ (Squire's docs builder): render the pages, fill the generated command and environment reference, and stamp the current version.",
         "docs:check": "Fail when the built docs site is stale or the generated command or environment reference has drifted from the CLI or source.",
+        "setting:check": "Fail when src/Support/Setting.php, the shared part of docs/guides/wsu-values.md, or setting-sync.json drifts from Playbook's bin/setting-sync.php.",
         "a11y": "Print how to run the front page accessibility gate (scripts/a11y.sh, scripts/a11y.ps1); it needs a browser, so it is not part of composer ci",
         "stack-parts": "Rewrite the parts table in README.md from ADVISOR's parts list. Needs ADVISOR cloned beside this repo (../advisor).",
         "stack-parts:check": "Fail when the parts table in README.md no longer matches ADVISOR's parts list. Needs ../advisor; CI's stack-parts job installs it."

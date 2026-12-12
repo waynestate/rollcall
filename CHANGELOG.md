@@ -8,6 +8,7 @@ All notable changes to Rollcall. The format follows Keep a Changelog; versions f
 
 - Scripts: `scripts/a11y.ps1` now works on a fresh clone: it creates `tools/a11y/node_modules` before the read-only mount, so Docker can place the named volume.
 - Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. It replaces the hand-written table, so a new part is one edit in ADVISOR, not one per README. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
+- Setting and the shared WSU values section now come from Playbook's `bin/setting-sync.php` (copied, self-contained): the resolver gains `Setting::env()` and an `ENVIRONMENT_ONLY` list holding `ROLLCALL_GITLAB_TOKEN`, `ROLLCALL_METRICS_TOKEN` and `ROLLCALL_DIGEST_MAIL_DSN`, so tokens and the mailer DSN never come from Playbook. `Setting::get()` callers are unchanged, and the new `composer setting:check` (in `ci`) fails when `src/Support/Setting.php`, the marked section of `docs/guides/wsu-values.md`, or `setting-sync.json` drifts from the tool.
 
 ### Added
 

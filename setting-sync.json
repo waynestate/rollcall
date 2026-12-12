@@ -1,0 +1,11 @@
+{
+    "environment_only": [
+        "ROLLCALL_DIGEST_MAIL_DSN",
+        "ROLLCALL_GITLAB_TOKEN",
+        "ROLLCALL_METRICS_TOKEN"
+    ],
+    "namespace": "Waynestate\\Rollcall\\Support",
+    "section_sha256": "1b738106409e3479c3543c1b6eea32f91925afeab6f65d5c73a98102408fa9c1",
+    "setting_sha256": "c46b7932f75577c6a293e86014bc59148baff8a05c6b7386338f0d385f5731a7",
+    "tool_sha256": "5b4fb28baae5fc6d300a59fb95efdbfd3ad6c08841a8e64701172d8cd763d8d4"
+}
