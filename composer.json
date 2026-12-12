@@ -99,7 +99,9 @@
             "@site:versions-check",
             "phpstan analyse --memory-limit=1G",
             "@composer audit"
-        ]
+        ],
+        "stack-parts": "@php ../advisor/bin/advisor stack-parts --write=README.md",
+        "stack-parts:check": "@php ../advisor/bin/advisor stack-parts --check=README.md"
     },
     "scripts-descriptions": {
         "ci": "Run every CI check: manifest, tests, style, agent-ready files, docs site, front page generated regions, static analysis, audit",
@@ -110,7 +112,9 @@
         "site:versions-check": "Fail when the front page versions table or the quick-start printout's policy values are stale. Judged as of the date stored in each start marker unless --date is passed.",
         "docs": "Build the docs site from docs/ into site/docs/ (Squire's docs builder): render the pages, fill the generated command and environment reference, and stamp the current version.",
         "docs:check": "Fail when the built docs site is stale or the generated command or environment reference has drifted from the CLI or source.",
-        "a11y": "Print how to run the front page accessibility gate (scripts/a11y.sh, scripts/a11y.ps1); it needs a browser, so it is not part of composer ci"
+        "a11y": "Print how to run the front page accessibility gate (scripts/a11y.sh, scripts/a11y.ps1); it needs a browser, so it is not part of composer ci",
+        "stack-parts": "Rewrite the parts table in README.md from ADVISOR's parts list. Needs ADVISOR cloned beside this repo (../advisor).",
+        "stack-parts:check": "Fail when the parts table in README.md no longer matches ADVISOR's parts list. Needs ../advisor; CI's stack-parts job installs it."
     },
     "config": {
         "sort-packages": true,

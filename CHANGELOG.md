@@ -4,6 +4,10 @@ All notable changes to Rollcall. The format follows Keep a Changelog; versions f
 
 ## [Unreleased]
 
+### Changed
+
+- Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. It replaces the hand-written table, so a new part is one edit in ADVISOR, not one per README. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR's latest release and fails when the table drifts.
+
 ### Added
 
 - Site: the front page has a door to the fleet dashboard (D-050). Above today's sample sheet, a "Teacher's copy" ribbon links "Fleet dashboard" to `https://rollcall.apps.wayne.edu/dashboard`, with the line "For C&IT staff. Sign in with your Wayne State account." It shows words only, never counts. `stack-env.js` points it at the pre-production host on appstest; `rollcall.js` points it at `/dashboard` when the dashboard app serves the page on a laptop, and turns it into plain text when the page is opened from the `site/` folder, where no app is behind it. It rises in after the sheet when motion is allowed and is simply there under reduced motion.
