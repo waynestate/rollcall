@@ -7,7 +7,7 @@ description: Install Rollcall from Packagist with one Composer line.
 
 This page is the install. Next: run the [quick start](guides/quick-start.md).
 
-```
+```sh
 composer require waynestate/rollcall
 ```
 

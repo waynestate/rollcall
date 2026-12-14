@@ -12,7 +12,7 @@ This runs on the fixtures in the repo, so you need no network and no token. Run 
 
 Linux and macOS (bash):
 
-```
+```sh
 export ROLLCALL_POLICY_FILE=tests/fixtures/policy.json
 export ROLLCALL_REPOS_DIR=tests/fixtures/repos
 export ROLLCALL_IMAGES_FILE=tests/fixtures/images.json
@@ -24,7 +24,7 @@ php bin/rollcall report
 
 Windows (PowerShell, no bash or WSL needed):
 
-```
+```powershell
 $env:ROLLCALL_POLICY_FILE = "tests/fixtures/policy.json"
 $env:ROLLCALL_REPOS_DIR = "tests/fixtures/repos"
 $env:ROLLCALL_IMAGES_FILE = "tests/fixtures/images.json"

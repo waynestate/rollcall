@@ -87,7 +87,7 @@ The parts of the Wayne State application stack, and their jobs. WELD is the Lara
 
 One line:
 
-```
+```sh
 composer require waynestate/rollcall
 ```
 

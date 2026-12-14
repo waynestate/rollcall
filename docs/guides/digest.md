@@ -75,7 +75,7 @@ asks the contact and writes the new date. `--format=json` gives the same answer 
 
 After a scan:
 
-```
+```sh
 rollcall digest
 ```
 

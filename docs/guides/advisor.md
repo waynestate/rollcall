@@ -12,7 +12,7 @@ read-only tools, and a small creed goes with them: every app answers present, th
 
 Install both packages where the MCP server runs:
 
-```
+```sh
 composer require waynestate/advisor waynestate/rollcall
 ```
 

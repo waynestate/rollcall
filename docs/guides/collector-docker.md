@@ -14,7 +14,7 @@ time you run. Two lines, and every app answers present.
 
 Build it, from the repo root (again whenever the code changes):
 
-```
+```sh
 docker build -t rollcall-collector .
 ```
 
@@ -23,7 +23,7 @@ flag is a setting from [the configuration table](../reference/configuration.md);
 `-e ROLLCALL_GITLAB_PROJECTS=group/project,other-group/other-project` and only those projects are read, no group
 is listed. The two `-v` flags mount your policy file and snapshot folder so the answer survives the container:
 
-```
+```sh
 docker run --rm -e ROLLCALL_SOURCE=gitlab -e ROLLCALL_GITLAB_URL=https://gitlab.example.test -e ROLLCALL_GITLAB_TOKEN="$ROLLCALL_GITLAB_TOKEN" -e ROLLCALL_GITLAB_GROUPS=your-group -e ROLLCALL_POLICY_FILE=/app/policy.json -v "$PWD/policy.json:/app/policy.json" -v "$PWD/var:/app/var" rollcall-collector scan
 ```
 
