@@ -59,7 +59,7 @@ Images are regenerated from the front page by [`scripts/readme-art`](https://git
 
 One line:
 
-```
+```sh
 composer require waynestate/rollcall
 ```
 

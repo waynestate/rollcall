@@ -8,7 +8,7 @@
 <meta name="description" content="Rollcall ships an ADVISOR module with three read-only tools that answer public counts only.">
 <meta name="docs-version" content="1.3.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="advisor.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -43,12 +43,12 @@
 <p>Rollcall ships a module for <a rel="noopener" href="https://packagist.org/packages/waynestate/advisor">ADVISOR</a>, the stack's MCP server: three
 read-only tools, and a small creed goes with them: every app answers present, the agent may ask, and nobody gets ranked.</p>
 <p>Install both packages where the MCP server runs:</p>
-<pre tabindex="0"><code>composer require waynestate/advisor waynestate/rollcall
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/advisor waynestate/rollcall
 </code></pre>
 <p>Then name the module in your own manifest file. Rollcall ships none on purpose, so nothing loads by accident:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;modules&quot;: [
-        &quot;Waynestate\\Rollcall\\Advisor\\RollcallModule&quot;
+    <span class="hl-property">&quot;modules&quot;</span>: [
+        <span class="hl-string">&quot;Waynestate</span><span class="hl-constant">\\</span><span class="hl-string">Rollcall</span><span class="hl-constant">\\</span><span class="hl-string">Advisor</span><span class="hl-constant">\\</span><span class="hl-string">RollcallModule&quot;</span>
     ]
 }
 </code></pre>

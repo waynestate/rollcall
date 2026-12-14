@@ -10,7 +10,7 @@ generator: Squire agent-ready
 
 This page is the install. Next: run the [quick start](https://rollcall.apps.wayne.edu/docs/guides/quick-start.html).
 
-```
+```sh
 composer require waynestate/rollcall
 ```
 

@@ -14,7 +14,7 @@ Rollcall ships a module for [ADVISOR](https://packagist.org/packages/waynestate/
 
 Install both packages where the MCP server runs:
 
-```
+```sh
 composer require waynestate/advisor waynestate/rollcall
 ```
 

@@ -8,7 +8,7 @@
 <meta name="description" content="Register the package, publish the config, schedule the scan, and enable the dashboard routes; show the same dashboard as one of your own Inertia (Vue) pages, or serve it from a raw PHP app with one call.">
 <meta name="docs-version" content="1.3.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="laravel.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -54,26 +54,26 @@ already serves <code>/metrics</code> (HELMET does), run Rollcall's on a separate
 layout. Same routes, same switches, same report: with <code>ROLLCALL_DASHBOARD_INERTIA=true</code> the controller hands what
 <code>DashboardPage::report()</code> built to an Inertia page as props (<code>report</code>, <code>internal</code>, <code>scanCommand</code>) instead of printing
 the Blade view. From a WELD app:</p>
-<pre tabindex="0"><code class="language-bash">php artisan vendor:publish --tag=rollcall-inertia   # writes resources/js/pages/Rollcall/Dashboard.vue
-# .env: ROLLCALL_DASHBOARD_ENABLED=true and ROLLCALL_DASHBOARD_INERTIA=true
-npm run build
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">php</span> artisan vendor:publish <span class="hl-attribute">--tag=rollcall-inertia</span>   <span class="hl-comment"># writes resources/js/pages/Rollcall/Dashboard.vue</span>
+<span class="hl-comment"># .env: ROLLCALL_DASHBOARD_ENABLED=true and ROLLCALL_DASHBOARD_INERTIA=true</span>
+<span class="hl-function">npm</span> run build
 </code></pre>
 <p>The published page is short and it is yours. In essence it puts the component in WELD's <code>AppLayout</code> with a title
 and a <code>noindex</code> tag (the full file adds breadcrumbs and a few lines of scoped CSS, in WayneUI's spacing tokens, that space the sections and set the three totals side by side):</p>
-<pre tabindex="0"><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
-import AppLayout from '@/layouts/AppLayout.vue';
-import { Head } from '@inertiajs/vue3';
-import RollcallDashboard from '../../../../vendor/waynestate/rollcall/resources/js/RollcallDashboard.vue';
+<pre tabindex="0"><code class="language-vue">&lt;<span class="hl-tag">script</span> <span class="hl-attribute">setup lang</span>=<span class="hl-string">&quot;ts&quot;</span>&gt;
+<span class="hl-keyword">import</span> <span class="hl-variable">AppLayout</span> <span class="hl-keyword">from</span> <span class="hl-string">'@/layouts/AppLayout.vue'</span>;
+<span class="hl-keyword">import</span> { <span class="hl-variable">Head</span> } <span class="hl-keyword">from</span> <span class="hl-string">'@inertiajs/vue3'</span>;
+<span class="hl-keyword">import</span> <span class="hl-variable">RollcallDashboard</span> <span class="hl-keyword">from</span> <span class="hl-string">'../../../../vendor/waynestate/rollcall/resources/js/RollcallDashboard.vue'</span>;
 
-defineProps&lt;{ report: Record&lt;string, unknown&gt; | null; internal: boolean; scanCommand: string }&gt;();
-&lt;/script&gt;
+<span class="hl-function">defineProps</span>&lt;{ <span class="hl-variable">report</span>: <span class="hl-type">Record</span>&lt;<span class="hl-type">string</span>, <span class="hl-type">unknown</span>&gt; | <span class="hl-type">null</span>; <span class="hl-variable">internal</span>: <span class="hl-type">boolean</span>; <span class="hl-variable">scanCommand</span>: <span class="hl-type">string</span> }&gt;();
+&lt;/<span class="hl-tag">script</span>&gt;
 
-&lt;template&gt;
-    &lt;Head title=&quot;Rollcall&quot;&gt;&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot; /&gt;&lt;/Head&gt;
-    &lt;AppLayout&gt;
-        &lt;RollcallDashboard :report=&quot;report&quot; :internal=&quot;internal&quot; :scan-command=&quot;scanCommand&quot; /&gt;
-    &lt;/AppLayout&gt;
-&lt;/template&gt;
+&lt;<span class="hl-tag">template</span>&gt;
+    &lt;<span class="hl-tag">Head</span> <span class="hl-attribute">title</span>=<span class="hl-string">&quot;Rollcall&quot;</span>&gt;&lt;<span class="hl-tag">meta</span> <span class="hl-attribute">name</span>=<span class="hl-string">&quot;robots&quot;</span> <span class="hl-attribute">content</span>=<span class="hl-string">&quot;noindex&quot;</span> /&gt;&lt;/<span class="hl-tag">Head</span>&gt;
+    &lt;<span class="hl-tag">AppLayout</span>&gt;
+        &lt;<span class="hl-tag">RollcallDashboard</span> <span class="hl-attribute">:report</span>=<span class="hl-string">&quot;report&quot;</span> <span class="hl-attribute">:internal</span>=<span class="hl-string">&quot;internal&quot;</span> <span class="hl-attribute">:scan-command</span>=<span class="hl-string">&quot;scanCommand&quot;</span> /&gt;
+    &lt;/<span class="hl-tag">AppLayout</span>&gt;
+&lt;/<span class="hl-tag">template</span>&gt;
 </code></pre>
 <p>Why this shape: the page is published because the layout is the app's, and the component is imported straight
 from <code>vendor/</code> because the markup is Rollcall's. <code>composer update</code> moves the component together with the PHP
@@ -92,12 +92,12 @@ checks the three Vue pages with the other six.</p>
 <h2 id="the-dashboard-in-a-raw-php-app">The dashboard in a raw PHP <span class="docs-heading-tail"><span>app</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-dashboard-in-a-raw-php-app">#</a></span></h2>
 <p>The same page, no framework. <code>rollcall_dashboard()</code> prints the renderer the Laravel page prints, from the same
 report, so the two answer the roll in the same words. Drop one file into the folder your web server serves:</p>
-<pre tabindex="0"><code class="language-php">&lt;?php
-// public/rollcall.php
-require __DIR__ . '/../vendor/autoload.php';
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
+<span class="hl-comment">// public/rollcall.php</span>
+<span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span> . <span class="hl-string">'/../vendor/autoload.php'</span>;
 
-$helmet = \Waynestate\Helmet\helmet_boot(['preset' =&gt; 'citadel']);
-rollcall_dashboard(['nonce' =&gt; $helmet['nonce']]);
+<span class="hl-variable">$helmet</span> = \Waynestate\Helmet\<span class="hl-function">helmet_boot</span>([<span class="hl-string">'preset'</span> =&gt; <span class="hl-string">'citadel'</span>]);
+<span class="hl-function">rollcall_dashboard</span>([<span class="hl-string">'nonce'</span> =&gt; <span class="hl-variable">$helmet</span>[<span class="hl-string">'nonce'</span>]]);
 </code></pre>
 <p>It answers 404 until <code>ROLLCALL_DASHBOARD_ENABLED=true</code>, sends <code>X-Robots-Tag: noindex</code> with every answer, and never
 runs a scan: it reads the latest snapshot, so set <code>ROLLCALL_POLICY_FILE</code> and <code>ROLLCALL_STORE_DIR</code> as for the CLI

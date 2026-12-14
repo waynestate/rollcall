@@ -63,7 +63,7 @@ It exits 1 while any owner is unknown, so the weekly scan job, which runs it aft
 
 After a scan:
 
-```
+```sh
 rollcall digest
 ```
 

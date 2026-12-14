@@ -8,7 +8,7 @@
 <meta name="description" content="Build the collector image and run a scan with docker run, with no PHP on the machine.">
 <meta name="docs-version" content="1.3.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="collector-docker.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -45,13 +45,13 @@ non-root user, writes only to its snapshot folder, and takes every setting from 
 Never put a token in the image: the build stays clean, and the token travels with <code>-e</code> (or <code>--env-file</code>) each
 time you run. Two lines, and every app answers present.</p>
 <p>Build it, from the repo root (again whenever the code changes):</p>
-<pre tabindex="0"><code>docker build -t rollcall-collector .
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">docker</span> build <span class="hl-attribute">-t</span> rollcall-collector .
 </code></pre>
 <p>That reads the <code>Dockerfile</code> next to it and tags the result <code>rollcall-collector</code>. Then run a scan. Each <code>-e</code>
 flag is a setting from <a href="../reference/configuration.html">the configuration table</a>; for the narrow scan add
 <code>-e ROLLCALL_GITLAB_PROJECTS=group/project,other-group/other-project</code> and only those projects are read, no group
 is listed. The two <code>-v</code> flags mount your policy file and snapshot folder so the answer survives the container:</p>
-<pre tabindex="0"><code>docker run --rm -e ROLLCALL_SOURCE=gitlab -e ROLLCALL_GITLAB_URL=https://gitlab.example.test -e ROLLCALL_GITLAB_TOKEN=&quot;$ROLLCALL_GITLAB_TOKEN&quot; -e ROLLCALL_GITLAB_GROUPS=your-group -e ROLLCALL_POLICY_FILE=/app/policy.json -v &quot;$PWD/policy.json:/app/policy.json&quot; -v &quot;$PWD/var:/app/var&quot; rollcall-collector scan
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -e</span> ROLLCALL_SOURCE=gitlab <span class="hl-attribute">-e</span> ROLLCALL_GITLAB_URL=https://gitlab.example.test <span class="hl-attribute">-e</span> ROLLCALL_GITLAB_TOKEN=<span class="hl-string">&quot;</span><span class="hl-variable">$ROLLCALL_GITLAB_TOKEN</span><span class="hl-string">&quot;</span> <span class="hl-attribute">-e</span> ROLLCALL_GITLAB_GROUPS=your-group <span class="hl-attribute">-e</span> ROLLCALL_POLICY_FILE=/app/policy.json <span class="hl-attribute">-v</span> <span class="hl-string">&quot;</span><span class="hl-variable">$PWD</span><span class="hl-string">/policy.json:/app/policy.json&quot;</span> <span class="hl-attribute">-v</span> <span class="hl-string">&quot;</span><span class="hl-variable">$PWD</span><span class="hl-string">/var:/app/var&quot;</span> rollcall-collector scan
 </code></pre>
 <p>Next: after a good scan, <code>var/snapshots/&lt;today&gt;.json</code> holds the day's attendance, and the same run with
 <code>report</code> instead of <code>scan</code> prints it. On Windows PowerShell, set <code>$env:ROLLCALL_GITLAB_TOKEN</code> first and use

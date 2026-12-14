@@ -8,7 +8,7 @@
 <meta name="description" content="Rollcall&#039;s first scheduled scan of the stack on GitLab CI, and a rerun over 58 Wayne State applications on 2026-11-06: what ran, what held, what it caught in Rollcall, and what it does not prove yet.">
 <meta name="docs-version" content="1.3.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="proof.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -206,13 +206,13 @@
 </ul>
 <h2 id="run-it-on-your-own-repositories">Run it on your own <span class="docs-heading-tail"><span>repositories</span><a class="docs-heading-link" aria-label="Link to this section" href="#run-it-on-your-own-repositories">#</a></span></h2>
 <p>On a folder of repositories laid out as <code>&lt;group&gt;/&lt;project&gt;/composer.{json,lock}</code>:</p>
-<div class="docs-tabs" data-tabs="linux / macos|windows"><div class="docs-tabs__panel" data-tab-label="Linux / macOS"><p class="docs-tabs__label">Linux / macOS</p><pre tabindex="0"><code class="language-sh">export ROLLCALL_POLICY_FILE=/path/to/creed/policy.json
-export ROLLCALL_REPOS_DIR=/path/to/repos
-php bin/rollcall scan
-php bin/rollcall report
+<div class="docs-tabs" data-tabs="linux / macos|windows"><div class="docs-tabs__panel" data-tab-label="Linux / macOS"><p class="docs-tabs__label">Linux / macOS</p><pre tabindex="0"><code class="language-sh"><span class="hl-keyword">export</span> <span class="hl-variable">ROLLCALL_POLICY_FILE</span>=/<span class="hl-variable">path</span>/<span class="hl-variable">to</span>/<span class="hl-variable">creed</span>/<span class="hl-variable">policy</span>.<span class="hl-variable">json</span>
+<span class="hl-keyword">export</span> <span class="hl-variable">ROLLCALL_REPOS_DIR</span>=/<span class="hl-variable">path</span>/<span class="hl-variable">to</span>/<span class="hl-variable">repos</span>
+<span class="hl-function">php</span> bin/rollcall scan
+<span class="hl-function">php</span> bin/rollcall report
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="Windows"><p class="docs-tabs__label">Windows</p><pre tabindex="0"><code class="language-powershell">$env:ROLLCALL_POLICY_FILE = &quot;C:\path\to\creed\policy.json&quot;
-$env:ROLLCALL_REPOS_DIR = &quot;C:\path\to\repos&quot;
+<div class="docs-tabs__panel" data-tab-label="Windows"><p class="docs-tabs__label">Windows</p><pre tabindex="0"><code class="language-powershell"><span class="hl-variable">$env:ROLLCALL_POLICY_FILE</span> = <span class="hl-string">&quot;C:\path\to\creed\policy.json&quot;</span>
+<span class="hl-variable">$env:ROLLCALL_REPOS_DIR</span> = <span class="hl-string">&quot;C:\path\to\repos&quot;</span>
 php bin/rollcall scan
 php bin/rollcall report
 </code></pre></div></div>

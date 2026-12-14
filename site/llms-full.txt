@@ -1085,7 +1085,7 @@ Maintainers: how to build, test and release this project, and where its data com
 
 `composer ci` runs every check: manifest, tests (the [contract suite](https://rollcall.apps.wayne.edu/docs/reference/contract.html) among them), Pint, the agent-ready files, a check that the docs site is current, a check that the front page's versions table and quick-start printout still match CREED's policy, PHPStan and `composer audit`. PHP is not needed on the host:
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
 ```
 
@@ -1113,7 +1113,7 @@ Rollcall ships a module for [ADVISOR](https://packagist.org/packages/waynestate/
 
 Install both packages where the MCP server runs:
 
-```
+```sh
 composer require waynestate/advisor waynestate/rollcall
 ```
 
@@ -1221,13 +1221,13 @@ No PHP on the machine? The repo ships a `Dockerfile` that builds a small image o
 
 Build it, from the repo root (again whenever the code changes):
 
-```
+```sh
 docker build -t rollcall-collector .
 ```
 
 That reads the `Dockerfile` next to it and tags the result `rollcall-collector`. Then run a scan. Each `-e` flag is a setting from [the configuration table](https://rollcall.apps.wayne.edu/docs/reference/configuration.html); for the narrow scan add `-e ROLLCALL_GITLAB_PROJECTS=group/project,other-group/other-project` and only those projects are read, no group is listed. The two `-v` flags mount your policy file and snapshot folder so the answer survives the container:
 
-```
+```sh
 docker run --rm -e ROLLCALL_SOURCE=gitlab -e ROLLCALL_GITLAB_URL=https://gitlab.example.test -e ROLLCALL_GITLAB_TOKEN="$ROLLCALL_GITLAB_TOKEN" -e ROLLCALL_GITLAB_GROUPS=your-group -e ROLLCALL_POLICY_FILE=/app/policy.json -v "$PWD/policy.json:/app/policy.json" -v "$PWD/var:/app/var" rollcall-collector scan
 ```
 
@@ -1294,7 +1294,7 @@ It exits 1 while any owner is unknown, so the weekly scan job, which runs it aft
 
 After a scan:
 
-```
+```sh
 rollcall digest
 ```
 
@@ -1422,7 +1422,7 @@ This runs on the fixtures in the repo, so you need no network and no token. Run 
 
 Linux and macOS (bash):
 
-```
+```sh
 export ROLLCALL_POLICY_FILE=tests/fixtures/policy.json
 export ROLLCALL_REPOS_DIR=tests/fixtures/repos
 export ROLLCALL_IMAGES_FILE=tests/fixtures/images.json
@@ -1434,7 +1434,7 @@ php bin/rollcall report
 
 Windows (PowerShell, no bash or WSL needed):
 
-```
+```powershell
 $env:ROLLCALL_POLICY_FILE = "tests/fixtures/policy.json"
 $env:ROLLCALL_REPOS_DIR = "tests/fixtures/repos"
 $env:ROLLCALL_IMAGES_FILE = "tests/fixtures/images.json"
@@ -1620,7 +1620,7 @@ Images are regenerated from the front page by [`scripts/readme-art`](https://git
 
 One line:
 
-```
+```sh
 composer require waynestate/rollcall
 ```
 
@@ -1634,7 +1634,7 @@ Source: https://rollcall.apps.wayne.edu/docs/install.html
 
 This page is the install. Next: run the [quick start](https://rollcall.apps.wayne.edu/docs/guides/quick-start.html).
 
-```
+```sh
 composer require waynestate/rollcall
 ```
 

@@ -8,7 +8,7 @@
 <meta name="description" content="An opt-in digest per owner, about only their apps and only when something changed; printed by default, mailed only behind a flag and three settings.">
 <meta name="docs-version" content="1.3.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/rollcall.css?v=f18b9a7c5b">
 <link rel="alternate" type="text/markdown" href="digest.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -47,10 +47,10 @@ commit authors.</p>
 <p>An owners file maps each scanned project to the contacts who answer for it. Point <code>ROLLCALL_OWNERS_FILE</code> at it. An
 owner opts in with <code>&quot;digest&quot;: true</code>; leaving the key out means no.</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;$schema&quot;: &quot;contract/owners.schema.json&quot;,
-    &quot;owners&quot;: [
-        {&quot;contact&quot;: &quot;team@example.test&quot;, &quot;digest&quot;: true, &quot;projects&quot;: [&quot;group/project&quot;, &quot;group/other-project&quot;]},
-        {&quot;contact&quot;: &quot;another-team@example.test&quot;, &quot;projects&quot;: [&quot;group/third-project&quot;]}
+    <span class="hl-property">&quot;$schema&quot;</span>: <span class="hl-string">&quot;contract/owners.schema.json&quot;</span>,
+    <span class="hl-property">&quot;owners&quot;</span>: [
+        {<span class="hl-property">&quot;contact&quot;</span>: <span class="hl-string">&quot;team@example.test&quot;</span>, <span class="hl-property">&quot;digest&quot;</span>: <span class="hl-constant">true</span>, <span class="hl-property">&quot;projects&quot;</span>: [<span class="hl-string">&quot;group/project&quot;</span>, <span class="hl-string">&quot;group/other-project&quot;</span>]},
+        {<span class="hl-property">&quot;contact&quot;</span>: <span class="hl-string">&quot;another-team@example.test&quot;</span>, <span class="hl-property">&quot;projects&quot;</span>: [<span class="hl-string">&quot;group/third-project&quot;</span>]}
     ]
 }
 </code></pre>
@@ -70,7 +70,7 @@ Reports never read the owners file, so the report stays free of owners.</p>
 <h3 id="confirm-owners-on-a-schedule">Confirm owners on a <span class="docs-heading-tail"><span>schedule</span><a class="docs-heading-link" aria-label="Link to this section" href="#confirm-owners-on-a-schedule">#</a></span></h3>
 <p>An owner on file is only as good as the last time somebody said it is still true. Give each entry a
 <code>&quot;confirmed&quot;</code> date, the day the contact last confirmed it answers for those apps:</p>
-<pre tabindex="0"><code class="language-json">{&quot;contact&quot;: &quot;team@example.test&quot;, &quot;digest&quot;: true, &quot;confirmed&quot;: &quot;2026-11-01&quot;, &quot;projects&quot;: [&quot;group/project&quot;]}
+<pre tabindex="0"><code class="language-json">{<span class="hl-property">&quot;contact&quot;</span>: <span class="hl-string">&quot;team@example.test&quot;</span>, <span class="hl-property">&quot;digest&quot;</span>: <span class="hl-constant">true</span>, <span class="hl-property">&quot;confirmed&quot;</span>: <span class="hl-string">&quot;2026-11-01&quot;</span>, <span class="hl-property">&quot;projects&quot;</span>: [<span class="hl-string">&quot;group/project&quot;</span>]}
 </code></pre>
 <p><code>rollcall owners</code> checks the owners file against the latest scan and calls an app's owner unknown when no entry
 lists the app, or when no entry that lists it was confirmed in the last <code>ROLLCALL_OWNERS_CONFIRM_DAYS</code> days (365 by
@@ -87,7 +87,7 @@ asks the contact and writes the new date. <code>--format=json</code> gives the s
 (<code>contract/owners-check.schema.json</code>). Rollcall never fills the gap by guessing an owner from commit authors.</p>
 <h2 id="2-print-them">2. Print <span class="docs-heading-tail"><span>them</span><a class="docs-heading-link" aria-label="Link to this section" href="#2-print-them">#</a></span></h2>
 <p>After a scan:</p>
-<pre tabindex="0"><code>rollcall digest
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">rollcall</span> digest
 </code></pre>
 <p>prints one digest per opted-in owner with news, each headed <code>To:</code> and <code>Subject:</code>. <code>--owner=CONTACT</code> picks one
 owner (an owner who has not opted in is refused), <code>--format=json</code> gives a script the same digests
