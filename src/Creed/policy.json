@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "refreshed_on": "2026-12-14",
+    "refreshed_on": "2026-12-21",
     "components": {
         "php": {
             "versions": {
@@ -12,16 +12,16 @@
                 "8.2": {
                     "active_until": "2024-12-31",
                     "security_until": "2026-12-31",
-                    "latest_patch": "8.2.36",
+                    "latest_patch": "8.2.37",
                     "minimum_patch": "8.2.13",
-                    "latest_patch_checked": "2026-11-20"
+                    "latest_patch_checked": "2026-12-21"
                 },
                 "8.3": {
                     "active_until": "2025-12-31",
                     "security_until": "2027-12-31",
-                    "latest_patch": "8.3.37",
+                    "latest_patch": "8.3.38",
                     "minimum_patch": "8.3.31",
-                    "latest_patch_checked": "2026-11-20",
+                    "latest_patch_checked": "2026-12-21",
                     "images": {
                         "docker": "php:8.3-cli-trixie"
                     }
@@ -29,9 +29,9 @@
                 "8.4": {
                     "active_until": "2026-12-31",
                     "security_until": "2028-12-31",
-                    "latest_patch": "8.4.28",
+                    "latest_patch": "8.4.29",
                     "minimum_patch": "8.4.21",
-                    "latest_patch_checked": "2026-11-20",
+                    "latest_patch_checked": "2026-12-21",
                     "images": {
                         "docker": "php:8.4-cli-trixie"
                     }
@@ -39,9 +39,9 @@
                 "8.5": {
                     "active_until": "2027-12-31",
                     "security_until": "2029-12-31",
-                    "latest_patch": "8.5.13",
+                    "latest_patch": "8.5.14",
                     "minimum_patch": "8.5.6",
-                    "latest_patch_checked": "2026-11-20",
+                    "latest_patch_checked": "2026-12-21",
                     "images": {
                         "docker": "php:8.5-cli-trixie"
                     }
@@ -49,8 +49,8 @@
                 "8.6": {
                     "active_until": "2028-12-31",
                     "security_until": "2030-12-31",
-                    "latest_patch": "8.6.0",
-                    "latest_patch_checked": "2026-11-20",
+                    "latest_patch": "8.6.1",
+                    "latest_patch_checked": "2026-12-21",
                     "images": {
                         "docker": "php:8.6-cli-trixie"
                     }
@@ -104,8 +104,8 @@
                 "13": {
                     "active_until": "2027-09-30",
                     "security_until": "2028-03-17",
-                    "latest_patch": "13.46.0",
-                    "latest_patch_checked": "2026-12-14",
+                    "latest_patch": "13.48.0",
+                    "latest_patch_checked": "2026-12-21",
                     "requires": {
                         "php": {
                             "min": "8.3",
@@ -122,8 +122,8 @@
                 "4": {
                     "active_until": "2025-09-09",
                     "security_until": "2026-09-09",
-                    "latest_patch": "4.6.7",
-                    "latest_patch_checked": "2026-11-29",
+                    "latest_patch": "4.6.8",
+                    "latest_patch_checked": "2026-12-21",
                     "requires": {
                         "php": {
                             "min": "7.4",
@@ -132,8 +132,8 @@
                     }
                 },
                 "5": {
-                    "latest_patch": "5.4.5",
-                    "latest_patch_checked": "2026-11-29",
+                    "latest_patch": "5.4.6",
+                    "latest_patch_checked": "2026-12-21",
                     "current": true,
                     "requires": {
                         "php": {
@@ -147,8 +147,8 @@
         "slim": {
             "versions": {
                 "4": {
-                    "latest_patch": "4.16.1",
-                    "latest_patch_checked": "2026-12-07",
+                    "latest_patch": "4.16.2",
+                    "latest_patch_checked": "2026-12-21",
                     "current": true,
                     "requires": {
                         "php": {
@@ -182,8 +182,8 @@
                 "26": {
                     "active_until": "2027-10-20",
                     "security_until": "2029-04-30",
-                    "latest_patch": "26.15.0",
-                    "latest_patch_checked": "2026-12-14"
+                    "latest_patch": "26.15.1",
+                    "latest_patch_checked": "2026-12-21"
                 }
             }
         },

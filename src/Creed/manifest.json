@@ -1,7 +1,7 @@
 {
     "schema_version": 1,
     "source": "creed",
-    "creed_version": "0.1.12-139-ge4f2f94",
+    "creed_version": "0.1.12-150-ge905926",
     "namespace": "Waynestate\\Rollcall\\Creed",
     "files": {
         "Policy.php": {
@@ -11,7 +11,7 @@
             "sha256": "6193e1fbfdffa4c8b1aabdf7d6c5e34058370669c715810bb9c2daf9b01828c7"
         },
         "policy.json": {
-            "sha256": "b77b33a4fc6459406b9a0152aabd8a8602b7920c9c5b57126d7c6d8075d9c164"
+            "sha256": "408a7dd1663b70f464a5bc3450c89991ec8472809422ae4ee027e0a0f1f9a5b6"
         }
     }
 }
