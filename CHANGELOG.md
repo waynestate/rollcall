@@ -6,6 +6,7 @@ All notable changes to Rollcall. The format follows Keep a Changelog; versions f
 
 - Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 9 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
 - Fixed: the site's WayneUI copy is 2.1.0 (was 2.0.8). PROCTOR's wayneui-outdated check fails a stale copy here (`wayneui.copies: fail`), so main had been red since WayneUI 2.1.0 shipped.
+- Changed: The Composer package no longer carries `site/` and `deploy/`, the project's website and its server files. Nothing in the library reads them.
 
 ## [1.3.0] - 2026-12-12
 
